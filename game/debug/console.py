@@ -8,7 +8,7 @@ import shlex
 
 from game.battle.creature import MAX_LEVEL, exp_for_level
 from game.battle import stats as S
-from game.systems import evolution, leveling, moveset, trade
+from game.systems import evolution, leveling, legendary, moveset, trade
 
 STATUSES = ["psn", "brn", "par", "slp", "none"]
 COMMANDS = {}
@@ -133,7 +133,7 @@ class Console:
     def pool(self, kind):
         d = self.data
         return {"stat": list(S.STAT_KEYS) + ["all"], "nature": list(S.NATURES),"species": list(d.species), "item": list(d.items), "move": list(d.moves), "trainer": list(d.trainers),
-                "status": STATUSES, "list": ["species", "items", "moves", "trainers", "types", "natures"], "district": list(d.districts), "dex": ["all", "clear"]}.get(kind, [])
+                "legendary": list(d.legendaries), "op": ["reset", "summon", "caught", "progress", "steps", "fill"], "status": STATUSES, "list": ["species", "items", "moves", "trainers", "types", "natures"], "district": list(d.districts), "dex": ["all", "clear"]}.get(kind, [])
 
     # ------------------------------------------------------------ автодополнение
     def complete(self, line):
@@ -552,6 +552,45 @@ def c_pc(con, a):
     con.state            # нужна идущая игра
     con.hook("pc")()
     return ["ПК открыт."]
+
+
+@cmd("legend", "legend [id] [reset|summon|caught|progress N|steps N]", "Состояние ритуалов легендарных. progress - скормлено, steps - шагов без отдыха, fill N - блюдце №N налито.", ("legendary", "op", "int"))
+def c_legend(con, a):
+    d, st = con.data, con.state
+    def info(lid):
+        L, e = d.legendaries[lid], legendary.refresh(st, lid)
+        extra = f"кормёжка {e['progress']}/{L['need']}" if L["kind"] == "feeder" else f"блюдца {len(e.get('filled', []))}/{L['need']}" if L["kind"] == "saucers" else (f"шагов без отдыха {legendary.steps_awake(st)}/{L['steps']}" if L["kind"] == "insomnia" else "ритуал не придуман")
+        return f"{lid} ({d.species[L['species']]['name']}): {e['status']}, {extra}" + (f", вернётся при {e['retry_badges']} значках" if e["status"] == "gone" else "")
+    if not a:
+        return [info(k) for k in d.legendaries]
+    lid = con.resolve(a[0], d.legendaries, "Легендарное") if a[0] in d.legendaries else con.resolve(a[0], {k: {"name": d.species[v["species"]]["name"]} for k, v in d.legendaries.items()}, "Легендарное")
+    e = legendary.entry(st, lid)
+    if len(a) == 1:
+        return [info(lid)]
+    op = a[1].lower()
+    if op == "reset":
+        e.update(status="idle", progress=0, retry_badges=0)
+        st.flags["steps_awake"] = 0
+    elif op == "summon":
+        e["status"] = "summoned"
+    elif op == "caught":
+        e["status"] = "caught"
+    elif op == "fill" and len(a) > 2:
+        n = con.num(a[2], 1, 20, "блюдце")
+        if n not in e.setdefault("filled", []):
+            e["filled"].append(n)
+        e["progress"] = len(e["filled"])
+        if d.legendaries[lid]["kind"] == "saucers" and e["progress"] >= d.legendaries[lid]["need"]:
+            e["status"] = "summoned"
+    elif op in ("progress", "steps") and len(a) > 2:
+        n = con.num(a[2], 0, 100000, op)
+        if op == "progress":
+            e["progress"] = n
+        else:
+            st.flags["steps_awake"] = n
+    else:
+        raise CommandError("legend <id> reset | summon | caught | progress N | steps N | fill N")
+    return [info(lid)]
 
 
 @cmd("map", "map [район] [точка]", "Без аргументов - список районов, с районом - перейти туда (без затемнения). Точка - имя spawn на карте.", ("district", "spawn"))

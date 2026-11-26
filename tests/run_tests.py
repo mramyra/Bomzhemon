@@ -868,6 +868,269 @@ def test_console_evoanim_and_dex():
     assert "khomyak" in st.caught
 
 
+def test_legendaries_data_and_map():
+    from game.core import paths
+    from game.world.mapdata import MapData
+    assert set(D.legendaries) == {"golubiny_korol", "belochka", "bingus"}
+    assert {D.legendaries[k]["species"] for k in D.legendaries} == {k for k, v in D.species.items() if v.get("legendary")}
+    m = MapData.load(paths.asset(D.districts[D.legendaries["golubiny_korol"]["district"]]["map"]))
+    feeders, spots = m.objects_of("feeder"), m.objects_of("legendary_spot")
+    assert len(feeders) == 1 and feeders[0].props["legendary"] == "golubiny_korol" and len(spots) == 1
+    assert (spots[0].x, spots[0].y) in m.reachable() and abs(spots[0].x - feeders[0].x) + abs(spots[0].y - feeders[0].y) == 1
+    assert not m.blocked(spots[0].x, spots[0].y)                         # пока легендарного нет - клетка свободна
+    assert m.blocked(feeders[0].x, feeders[0].y)
+    # блюдца Бингуса: два на Свалке (у первого - место появления), одно на Вокзале
+    dump, voz = MapData.load(paths.asset(D.districts["dump"]["map"])), m
+    sd, sv = dump.objects_of("saucer"), voz.objects_of("saucer")
+    assert sorted(int(o.props["index"]) for o in sd) == [1, 2] and [int(o.props["index"]) for o in sv] == [3]
+    assert all(o.props["legendary"] == "bingus" for o in sd + sv) and all(dump.blocked(o.x, o.y) for o in sd)
+    spot = [o for o in dump.objects_of("legendary_spot") if o.props["legendary"] == "bingus"]
+    first = next(o for o in sd if o.props["index"] == "1")
+    assert len(spot) == 1 and abs(spot[0].x - first.x) + abs(spot[0].y - first.y) == 1 and (spot[0].x, spot[0].y) in dump.reachable()
+    assert "cologne_bottle" in D.items and D.items["cologne_bottle"]["kind"] == "ritual"
+    assert any(i["item"] == "cologne_bottle" for dd in D.districts.values() for i in dd["item_spawns"])
+    bad = {**D.legendaries["belochka"], "steps": 100}
+    D.legendaries["x_bad"] = bad
+    try:
+        assert any("hallucination_from" in e for e in D.validate())
+    finally:
+        del D.legendaries["x_bad"]
+
+
+def test_legendary_feeding():
+    from game.systems import legendary as LG
+    st = PlayerState()
+    st.add_creature(D.make_creature("krysa", 10))                         # птицы в команде нет
+    ok, why = LG.can_feed(D, st, "golubiny_korol")
+    assert not ok and "птицу" in " ".join(why)
+    st.add_creature(D.make_creature("ptenets", 8))
+    ok, why = LG.can_feed(D, st, "golubiny_korol")
+    assert not ok and "хлеба" in " ".join(why)                            # нет корок
+    st.bag["bread_crust"] = 12
+    for i in range(1, 10):
+        r = LG.feed(D, st, "golubiny_korol")
+        assert r["ok"] and not r["summoned"] and LG.entry(st, "golubiny_korol")["progress"] == i
+    assert st.bag["bread_crust"] == 3
+    r = LG.feed(D, st, "golubiny_korol")                                   # десятая корка: король появляется
+    assert r["summoned"] and LG.entry(st, "golubiny_korol")["status"] == "summoned" and "костюме голубя" in " ".join(r["lines"])
+    assert st.bag["bread_crust"] == 2
+    ok, why = LG.can_feed(D, st, "golubiny_korol")
+    assert not ok and "ждёт" in " ".join(why)
+    # победа без поимки: ушёл до следующего значка
+    lines = LG.finish_encounter(D, st, "golubiny_korol", "win")
+    assert LG.entry(st, "golubiny_korol")["status"] == "gone" and "значка" in " ".join(lines)
+    assert not LG.can_feed(D, st, "golubiny_korol")[0]
+    st.badges.append("badge_dump")
+    assert LG.refresh(st, "golubiny_korol")["status"] == "idle" and LG.entry(st, "golubiny_korol")["progress"] == 0
+    # поражение: король остаётся; поимка: навсегда
+    LG.entry(st, "golubiny_korol")["status"] = "summoned"
+    assert LG.finish_encounter(D, st, "golubiny_korol", "lose") == [] and LG.entry(st, "golubiny_korol")["status"] == "summoned"
+    LG.finish_encounter(D, st, "golubiny_korol", "caught")
+    assert LG.entry(st, "golubiny_korol")["status"] == "caught"
+    st.badges.extend(["a", "b", "c"])
+    assert LG.refresh(st, "golubiny_korol")["status"] == "caught" and not LG.can_feed(D, st, "golubiny_korol")[0]
+    assert LG.for_species(D, "belochka") == "belochka" and LG.for_species(D, "krysa") is None
+
+
+def test_legendary_insomnia():
+    from game.systems import legendary as LG
+    st = PlayerState()
+    st.add_creature(D.make_creature("pes", 20))
+    st.add_creature(D.make_creature("beshekot", 20))                      # кошачий/ядовитый: яд ему не страшен
+    L = D.legendaries["belochka"]
+    summons, hints = [], 0
+    for i in range(1, L["steps"] + 1):
+        ev = LG.step_awake(D, st)
+        assert LG.steps_awake(st) == i
+        hints += sum(1 for k, _ in ev if k == "hint")
+        summons += [v for k, v in ev if k == "summon"]
+        assert LG.hallucinating(D, st) == (i >= L["hallucination_from"]) or LG.entry(st, "belochka")["status"] == "summoned"
+    assert hints == 1 and summons == ["belochka"] and LG.entry(st, "belochka")["status"] == "summoned"
+    assert LG.step_awake(D, st) == []                                      # после призыва больше не срабатывает
+    # отдых сбрасывает; бред заканчивается
+    st.flags["steps_awake"] = 350
+    LG.entry(st, "belochka")["status"] = "idle"
+    assert LG.hallucinating(D, st) and LG.rest(D, st) is True and LG.steps_awake(st) == 0 and not LG.hallucinating(D, st)
+    assert LG.rest(D, st) is False
+    # ускоритель: прыжок счётчика и отравление всей команды (кроме ядовитых)
+    used, lines = LG.use_ritual_item(D, st, "cologne_bottle")
+    assert used and LG.steps_awake(st) == L["accelerate_to"] and LG.hallucinating(D, st)
+    assert st.party[0].status == "psn" and st.party[1].status is None and "поплыл" in " ".join(lines)
+    ok2, _ = LG.use_ritual_item(D, st, "box")
+    assert not ok2
+    # отравленные теряют по 1 HP каждые 4 шага, но не падают в обморок
+    st.party[0].hp = 3
+    for _ in range(40):
+        LG.step_awake(D, st)
+        st.flags["steps_awake"] = 350                                      # держим вне зоны призыва
+        LG.entry(st, "belochka")["status"] = "idle"
+    assert st.party[0].hp == 1
+    # итоги встречи
+    st.flags["steps_awake"] = 499
+    LG.entry(st, "belochka")["status"] = "summoned"
+    LG.finish_encounter(D, st, "belochka", "lose")
+    assert LG.entry(st, "belochka")["status"] == "idle" and LG.steps_awake(st) == 0       # поражение - бессонница заново
+    LG.entry(st, "belochka")["status"] = "summoned"
+    LG.finish_encounter(D, st, "belochka", "run")
+    assert LG.entry(st, "belochka")["status"] == "gone"
+    used, lines = LG.use_ritual_item(D, st, "cologne_bottle")
+    assert not used and "значка" in " ".join(lines)                        # ушла - ускоритель не тратится
+    LG.entry(st, "belochka")["status"] = "caught"
+    assert not LG.use_ritual_item(D, st, "cologne_bottle")[0] and not LG.step_awake(D, st)
+    # бингус пока заготовка
+    assert LG.defs(D).keys() == {"golubiny_korol", "belochka", "bingus"} and LG.defs(D, "insomnia").keys() == {"belochka"}
+
+
+def test_legendary_saucers():
+    from game.systems import legendary as LG
+    st = PlayerState()
+    st.add_creature(D.make_creature("pes", 20))
+    L = D.legendaries["bingus"]
+    ok, why = LG.can_fill(D, st, "bingus", 1)
+    assert not ok and "молоко" in " ".join(why)                            # нет молока
+    st.bag["milk"] = 5
+    r = LG.fill(D, st, "bingus", 2)                                        # порядок не важен
+    assert r["ok"] and not r["summoned"] and "Первое" in r["lines"][0] and st.bag["milk"] == 4
+    ok, why = LG.can_fill(D, st, "bingus", 2)
+    assert not ok and "уже налито" in " ".join(why) and st.bag["milk"] == 4        # то же блюдце второй раз - молоко не тратится
+    assert LG.is_filled(st, "bingus", 2) and not LG.is_filled(st, "bingus", 1)
+    r = LG.fill(D, st, "bingus", 3)
+    assert r["ok"] and not r["summoned"] and "Второе" in r["lines"][0]
+    r = LG.fill(D, st, "bingus", 1)
+    assert r["summoned"] and LG.entry(st, "bingus")["status"] == "summoned" and "лысый" in " ".join(r["lines"]).lower() and st.bag["milk"] == 2
+    assert not LG.can_fill(D, st, "bingus", 1)[0] and "смотрит" in " ".join(LG.can_fill(D, st, "bingus", 1)[1])
+    # ушёл: блюдца пустеют, вернётся после значка
+    LG.finish_encounter(D, st, "bingus", "run")
+    e = LG.entry(st, "bingus")
+    assert e["status"] == "gone" and e["filled"] == [] and not LG.can_fill(D, st, "bingus", 1)[0]
+    st.badges.append("badge_dump")
+    assert LG.refresh(st, "bingus")["status"] == "idle" and LG.can_fill(D, st, "bingus", 1)[0]
+    # поражение: остаётся у блюдца; поимка - навсегда
+    st.bag["milk"] = 5
+    for i in (1, 2, 3):
+        LG.fill(D, st, "bingus", i)
+    assert LG.entry(st, "bingus")["status"] == "summoned"
+    assert LG.finish_encounter(D, st, "bingus", "lose") == [] and LG.entry(st, "bingus")["status"] == "summoned"
+    LG.finish_encounter(D, st, "bingus", "caught")
+    assert LG.entry(st, "bingus")["status"] == "caught" and not LG.can_fill(D, st, "bingus", 1)[0]
+    assert "лысый" in L["rumor"] and L["look"] == "cat"
+
+
+def test_battle_cannot_run_from_legendary():
+    me, foe = D.make_creature("pes", 30), D.make_creature("bingus", 24)
+    bt = Battle(D, [me], [foe], wild=True, can_run=False, rng=random.Random(1))
+    ev = bt.submit(("run",))
+    assert not bt.over and any("Не убежать" in e.get("text", "") for e in ev) and bt.turn == 0
+    bt2 = Battle(D, [D.make_creature("pes", 30)], [D.make_creature("krysa", 3)], wild=True, rng=random.Random(1))
+    bt2.submit(("run",))
+    assert bt2.over and bt2.result == "run"
+
+
+def test_console_legend():
+    con, st = _con()
+    assert "bingus" in "\n".join(con.run("legend")) and "кормёжка 0/10" in "\n".join(con.run("legend"))
+    con.run("legend golubiny_korol progress 9"); assert st.flags["legendary"]["golubiny_korol"]["progress"] == 9
+    con.run("legend belochka steps 450"); assert st.flags["steps_awake"] == 450
+    con.run("legend белочка summon"); assert st.flags["legendary"]["belochka"]["status"] == "summoned"
+    con.run("legend belochka reset"); assert st.flags["legendary"]["belochka"]["status"] == "idle" and st.flags["steps_awake"] == 0
+    con.run("legend golubiny_korol caught"); assert st.flags["legendary"]["golubiny_korol"]["status"] == "caught"
+    con.run("legend bingus fill 1"); con.run("legend bingus fill 2")
+    assert "блюдца 2/3" in con.run("legend bingus")[-1] and st.flags["legendary"]["bingus"]["status"] == "idle"
+    con.run("legend bingus fill 3"); assert st.flags["legendary"]["bingus"]["status"] == "summoned"
+    assert "Ошибка" in con.run("legend belochka foo")[-1] and "Ошибка" in con.run("legend zzz")[-1]
+
+
+def test_battle_lead_selection():
+    party = [D.make_creature("pes", 10), D.make_creature("kot", 10), D.make_creature("krysa", 10)]
+    foe = D.make_creature("krysa", 3)
+    bt = Battle(D, party, [foe], wild=True, lead=2, rng=random.Random(1))
+    assert bt.player.mon is party[2] and id(party[2]) in bt.participants and id(party[0]) not in bt.participants
+    ev = bt.start()
+    snap = [e for e in ev if e["t"] == "switch_in" and e["side"] == "player"][0]
+    assert snap["species"] == "krysa" and any("Вперёд, Крыса" in e.get("text", "") for e in ev)
+    # опыт получает только вышедший первым
+    foe.hp = 1
+    exp0 = [c.exp for c in party]
+    while not bt.over:
+        bt.submit(("move", 0))
+    assert bt.result == "win" and party[2].exp > exp0[2] and party[0].exp == exp0[0] and party[1].exp == exp0[1]
+    # вырубленный/несуществующий/пустой выбор - выходит первый живой
+    party = [D.make_creature("pes", 10), D.make_creature("kot", 10), D.make_creature("krysa", 10)]
+    party[1].hp = 0
+    for lead in (1, 99, -1, None, "x"):
+        assert Battle(D, party, [D.make_creature("krysa", 3)], wild=True, lead=lead).player.mon is party[0], lead
+    party[0].hp = 0
+    assert Battle(D, party, [D.make_creature("krysa", 3)], wild=True, lead=1).player.mon is party[2]
+    assert Battle(D, party, [D.make_creature("krysa", 3)], wild=True, lead=2).player.mon is party[2]
+
+
+def test_battle_lead_selection():
+    mons = [D.make_creature("krysa", 10), D.make_creature("pes", 12), D.make_creature("kotenok", 8)]
+    foe = D.make_creature("khomechennok", 5)
+    bt = Battle(D, mons, [foe], wild=True, lead=1, rng=random.Random(1))
+    assert bt.player.mon is mons[1] and bt.participants == {id(mons[1])}
+    ev = bt.start()
+    sw = [e for e in ev if e["t"] == "switch_in"]
+    assert [e["side"] for e in sw] == ["enemy", "player"] and sw[1]["species"] == "pes"
+    assert any("Вперёд, Пес" in e.get("text", "") for e in ev)
+    # вырубленный или несуществующий лидер заменяется первым живым
+    mons[0].hp = 0
+    assert Battle(D, mons, [foe], wild=True, lead=0).player.mon is mons[1]
+    assert Battle(D, mons, [foe], wild=True, lead=9).player.mon is mons[1]
+    assert Battle(D, mons, [foe], wild=True).player.mon is mons[1]
+    mons[0].hp = mons[0].max_hp
+    # старт по частям: сначала враг, потом выбор бойца
+    bt = Battle(D, mons, [foe], wild=True, rng=random.Random(1))
+    first = bt.start_enemy()
+    assert [e["t"] for e in first] == ["msg", "switch_in"] and first[1]["side"] == "enemy"
+    second = bt.start_player(2)
+    assert bt.player.mon is mons[2] and second[0]["species"] == "kotenok" and "Вперёд, Котёнок" in second[1]["text"]
+    assert bt.participants == {id(mons[2])}
+    ev = bt.submit(("move", 0))                          # бой идёт именно с выбранным
+    assert any("Котёнок" in e.get("text", "") or "Хомеченнок" in e.get("text", "") for e in ev)
+    # опыт получает вышедший первым
+    mons2 = [D.make_creature("krysa", 10), D.make_creature("pes", 12)]
+    weak = D.make_creature("krysa", 2)
+    weak.hp = 1
+    b2 = Battle(D, mons2, [weak], wild=True, lead=1, rng=random.Random(2))
+    exp0 = (mons2[0].exp, mons2[1].exp)
+    while not b2.over:
+        b2.submit(("move", 0))
+    assert mons2[1].exp > exp0[1] and mons2[0].exp == exp0[0]
+
+
+def test_credits_logic():
+    from game.systems import credits as C
+    cfg = D.credits
+    assert C.validate(cfg) == []
+    assert C.validate({**cfg, "order": ["nope"]}) and C.validate({**cfg, "roll": []}) and C.validate({**cfg, "roll": [{"role": "x"}]})
+    assert C.validate({**cfg, "disclaimer": {"title": "t"}}) and C.validate({**cfg, "logo": {}})
+    roll = cfg["roll"]
+    rows, total = C.roll_layout(roll)
+    ys = [y for y, _ in rows]
+    assert ys == sorted(ys) and ys[0] == 0 and len(rows) == len(roll)
+    assert total == sum((C.HEAD_H + C.GAP) if "heading" in e else C.ROW_H for e in roll)
+    dur = C.roll_duration(roll)
+    assert abs(C.roll_offset(dur) - (C.VIEW_H + total)) < 1e-6
+    steps = C.build_steps(cfg, "launch")
+    assert [s["kind"] for s in steps] == cfg["order"] and all(s["dur"] > 0 for s in steps)
+    assert [s["kind"] for s in C.build_steps(cfg, "about")] == cfg["about_order"]
+    assert 6.0 <= C.disclaimer_seconds(cfg["disclaimer"]) <= 18.0
+    assert C.fade_alpha(0, 3) == 0 and C.fade_alpha(1.5, 3) == 1 and C.fade_alpha(3, 3) == 0 and 0 < C.fade_alpha(0.3, 3) < 1
+    assert C.fade_alpha(0.3, 3) < C.fade_alpha(0.5, 3)
+    assert C.placeholder_color("a.png") == C.placeholder_color("a.png") and C.placeholder_color("a.png") != C.placeholder_color("zz.png")
+    assert C.initials("Иван Петров") == "ИП" and C.initials("Автор 1 (впиши имя)") == "А1" and C.initials("") == "?"
+    # содержание титров: пародийные строки, роли с фото, благодарность за идеи существ, шуточный дисклеймер с оговорками
+    names = [e.get("name", "") for e in roll]
+    assert "Жан Cloude Вандам" in names and "Гендий Менивице" in names
+    people = [e for e in roll if "role" in e]
+    assert len(people) >= 8 and all(e.get("photo") for e in people)
+    heads = [e["heading"] for e in roll if "heading" in e]
+    assert any("Особая благодарность" in h for h in heads) and any(e["role"].startswith("За идею:") for e in people)
+    text = " ".join(cfg["disclaimer"]["lines"])
+    assert "Nintendo" in text and "пародия" in text and "пародийных" in text and "Ван Дамм" in text and "вымышлены" in text
+
+
 if __name__ == "__main__":
     fails = 0
     for name, fn in sorted(globals().items()):

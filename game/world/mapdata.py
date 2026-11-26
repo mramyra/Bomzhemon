@@ -4,7 +4,8 @@
   - тайловый слой "ground" (обязателен); необязательный "top" (рисуется поверх игрока, коллизий нет)
   - группа объектов "objects": прямоугольники 32x32 с полем Type (class):
       player_start, barrel, dumpster, item_spot, trainer, leader, trader (Меняла), pc (ПК),
-      exit (выход в другую локацию: свойства target, spawn, requires_badge, blocked_text), spawn (точка появления, имя = поле Name)
+      exit (выход в другую локацию: свойства target, spawn, requires_badge, blocked_text), spawn (точка появления, имя = поле Name),
+      feeder (кормушка легендарного, свойство legendary), saucer (блюдце для молочного следа: свойства legendary и index), legendary_spot (где стоит призванное легендарное, свойство legendary; блокирует клетку только пока оно там)
     у trainer/leader свойство trainer_id (ключ из data/trainers.json), свойство facing (up/down/left/right)
   - свойства тайлов в тайлсете: solid (bool) - нельзя пройти; encounter (bool) - здесь встречаются существа
 """
@@ -12,7 +13,7 @@ import json
 from collections import deque
 from pathlib import Path
 
-BLOCKING = {"barrel", "dumpster", "trainer", "leader", "trader", "pc"}
+BLOCKING = {"barrel", "dumpster", "trainer", "leader", "trader", "pc", "feeder", "saucer"}
 DIRS = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 

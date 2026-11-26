@@ -219,10 +219,12 @@ def build_station(seed, W=56, H=36):
 THEMES = {
     "dump": {"build": build_dump, "W": 48, "H": 36, "seed": 1, "leader": "leader_dump", "trainers": ["granny_zina", "tramp_petya"],
              "trader": True, "dumpsters": 8, "items": 26,
+             "saucers": [{"legendary": "bingus", "index": 1, "dist": (10, 18), "spot": True}, {"legendary": "bingus", "index": 2, "dist": (18, 40)}],
              "exit": {"side": "east", "target": "vokzal", "spawn": "from_dump", "arrive": "from_vokzal", "requires_badge": "badge_dump",
                       "blocked_text": ["Сторож у выхода: На Вокзал без значка Михалыча не пущу. Порядок такой."]}},
     "vokzal": {"build": build_station, "W": 56, "H": 36, "seed": 2, "leader": "leader_vokzal", "trainers": ["porter_vasya", "kassirsha_lyuda"],
-               "trader": False, "dumpsters": 6, "items": 24,
+               "trader": False, "dumpsters": 6, "items": 24, "legendary": "golubiny_korol",
+               "saucers": [{"legendary": "bingus", "index": 3, "dist": (8, 24)}],
                "exit": {"side": "west", "target": "dump", "spawn": "from_vokzal", "arrive": "from_dump", "requires_badge": None, "blocked_text": None}},
 }
 
@@ -272,6 +274,29 @@ def make(theme, seed=None):
         for _ in range(cfg["items"]):
             x, y = cand.pop()
             objs.append(("item_spot", "item", x, y, {}))
+        if cfg.get("legendary"):                  # кормушка (блокирует) + клетка рядом, где появится легендарное
+            occ = {(o[2], o[3]) for o in objs}
+            far = [c for c in cand if 8 <= abs(c[0] - start[0]) + abs(c[1] - start[1]) <= 22] or cand
+            for fx, fy in far:
+                nb = [(fx + dx, fy + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (fx + dx, fy + dy) in seen and (fx + dx, fy + dy) not in occ and (fx + dx, fy + dy) != (fx, fy)]
+                if nb:
+                    cand.remove((fx, fy))
+                    objs.append(("feeder", "feeder", fx, fy, {"legendary": cfg["legendary"]}))
+                    objs.append(("legendary_spot", cfg["legendary"], nb[0][0], nb[0][1], {"legendary": cfg["legendary"]}))
+                    break
+        for sc in cfg.get("saucers", []):          # блюдца для молочного следа; у первого - клетка, где появится легендарное
+            occ = {(o[2], o[3]) for o in objs}
+            lo, hi = sc["dist"]
+            pool = [c for c in cand if lo <= abs(c[0] - start[0]) + abs(c[1] - start[1]) <= hi
+                    and all(abs(c[0] - o[2]) + abs(c[1] - o[3]) >= 6 for o in objs if o[0] in ("saucer", "feeder"))] or cand
+            for fx, fy in pool:
+                nb = [(fx + dx, fy + dy) for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (fx + dx, fy + dy) in seen and (fx + dx, fy + dy) not in occ]
+                if nb or not sc.get("spot"):
+                    cand.remove((fx, fy))
+                    objs.append(("saucer", f"saucer_{sc['index']}", fx, fy, {"legendary": sc["legendary"], "index": str(sc["index"])}))
+                    if sc.get("spot"):
+                        objs.append(("legendary_spot", sc["legendary"], nb[0][0], nb[0][1], {"legendary": sc["legendary"]}))
+                    break
         # выход в соседнюю локацию: проём в заборе с краю карты + точка появления рядом (отдельный Random - раскладка выше не меняется)
         ex = cfg["exit"]
         er = random.Random(seed * 7 + 1)

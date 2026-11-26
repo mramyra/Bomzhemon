@@ -1,17 +1,19 @@
 """Мир: ходьба по карте из Tiled, встречи, предметы, бочка, баки, тренеры и бомжлидер."""
+import math
 import random
 
 import pygame
 
 from game.core import paths
-from game.scenes import flow
+from game.scenes import flow, legendary_scene
 from game.scenes.base import MessageScene, Scene
 from game.scenes.exit_flow import ask_exit
 from game.scenes.pc import PCScene
 from game.scenes.saveload import SlotScene
+from game.scenes.settings import SettingsScene
 from game.scenes.transition import TransitionScene
 from game.scenes.screens import BagScene, CraftScene, DexScene, PartyScene, TradeScene
-from game.systems import save
+from game.systems import legendary, save
 from game.ui.widgets import INK, Menu, panel, text
 from game.world.mapdata import DIRS, MapData
 
@@ -62,6 +64,7 @@ class WorldScene(Scene):
         st = app.state
         migrate_flags(st)
         self.rng = random.Random()
+        self.time, self.mirages = 0.0, []           # время для анимаций; миражи - временные "предметы" во время бреда
         self.face, self.moving, self.t, self.last_dir = "down", None, 0.0, None
         district = st.pos.get("map")
         if district not in app.data.districts:
@@ -91,6 +94,7 @@ class WorldScene(Scene):
             if keep:
                 self.items[spot.id] = item
         self.banner = BANNER_SECONDS
+        self.mirages = []
         bus = getattr(self.app, "events", None)
         if bus:
             bus.emit("map_changed", district=district)
@@ -132,6 +136,8 @@ class WorldScene(Scene):
         if x is None or self.map.blocked(x, y):
             x, y = self.map.start()
         self.x, self.y, self.face, self.moving, self.t = x, y, "down", None, 0.0
+        legendary.rest(d, st)                       # откачали - выспались: бессонница сбрасывается
+        self.mirages = []
         self.sync_pos()
 
     # ---------------------------------------------------------------- логика
@@ -148,7 +154,15 @@ class WorldScene(Scene):
     def _msg(self, lines, on_done=None):
         self.app.push(MessageScene(self.app, lines, on_done))
 
+    def _blocked(self, x, y):
+        """Клетка занята: стена/объект, либо там стоит призванное легендарное."""
+        if self.map.blocked(x, y):
+            return True
+        o = self.map.object_at(x, y)
+        return bool(o and o.type == "legendary_spot" and legendary.refresh(self.app.state, o.props["legendary"])["status"] == "summoned")
+
     def update(self, dt):
+        self.time += dt
         self.banner = max(0.0, self.banner - dt)
         if self.moving:
             self.t += dt * SPEED
@@ -164,7 +178,7 @@ class WorldScene(Scene):
             self.face = d
             dx, dy = DIRS[d]
             nx, ny = self.x + dx, self.y + dy
-            if not self.map.blocked(nx, ny):
+            if not self._blocked(nx, ny):
                 ex = self.map.exit_at(nx, ny)
                 if ex and not self._exit_allowed(ex):
                     self.app.held.clear()
@@ -189,18 +203,39 @@ class WorldScene(Scene):
                 self.app.held.clear()
                 self.app.push(TransitionScene(self.app, lambda: self._enter(target, spawn)))
                 return
+        if self._after_step():                          # бессонница, бред, призыв легендарного
+            return
         for o in m.objects_of("item_spot"):
             if (o.x, o.y) == (self.x, self.y) and o.id in self.items and o.id not in self._picked():
                 item = self.items[o.id]
                 self._picked().append(o.id)
                 st.add_item(item)
-                bus = getattr(self.app, "events", None)
-                if bus:
-                    bus.emit("item_found", item=item)
                 self._msg([f"Нашёл на земле: {self.app.data.items[item]['name']}!"])
                 return
         if m.prop(self.x, self.y, "encounter") and st.has_usable() and self.rng.random() < ENCOUNTER_CHANCE:
             flow.start_wild(self.app, self.district, self._after_battle)
+
+    def _after_step(self):
+        """Счётчики шагов и призыв «бессонных» легендарных. True - шаг прерван сценкой."""
+        d, st = self.app.data, self.app.state
+        events = legendary.step_awake(d, st)
+        hallu = legendary.hallucinating(d, st)
+        self.mirages = [mg for mg in self.mirages if abs(mg[0] - self.x) + abs(mg[1] - self.y) > 2] if hallu else []   # миражи тают, когда подходишь
+        if hallu and st.flags.get("steps_total", 0) % 5 == 0 and len(self.mirages) < 4:
+            for _ in range(12):
+                mx, my = self.x + self.rng.randint(-6, 6), self.y + self.rng.randint(-5, 5)
+                if abs(mx - self.x) + abs(my - self.y) > 3 and not self.map.blocked(mx, my):
+                    self.mirages.append((mx, my))
+                    break
+        for kind, val in events:
+            if kind == "hint":
+                self._msg(val)
+                return True
+            if kind == "summon":
+                self.app.held.clear()
+                legendary_scene.start_encounter(self.app, val, self._after_battle)
+                return True
+        return False
 
     def _after_battle(self, result):
         if result == "lose":
@@ -225,14 +260,20 @@ class WorldScene(Scene):
         if o.type == "barrel":
             st.heal_party()
             st.flags["checkpoint"] = {"map": self.district, "x": self.x, "y": self.y}
+            woke = legendary.rest(d, st)
+            self.mirages = []
             self.sync_pos()
             ok = save.autosave(st, location=d.districts[self.district]["name"])
-            bus = getattr(self.app, "events", None)
-            if bus:
-                bus.emit("heal")
-                if ok:
-                    bus.emit("save_game")
-            self._msg(["Погрелся у бочки. Команда отдохнула.", "Теперь ты просыпаешься тут, если что." + (" (Автосохранение.)" if ok else "")])
+            self._msg(["Погрелся у бочки. Команда отдохнула.", "Теперь ты просыпаешься тут, если что." + (" (Автосохранение.)" if ok else "")]
+                      + (["Бред как рукой сняло. Белок нет. Наверное."] if woke else []))
+        elif o.type == "feeder":
+            legendary_scene.feed_flow(self.app, o.props["legendary"])
+        elif o.type == "saucer":
+            legendary_scene.fill_flow(self.app, o.props["legendary"], int(o.props["index"]))
+        elif o.type == "legendary_spot":
+            lid = o.props["legendary"]
+            if legendary.refresh(st, lid)["status"] == "summoned":
+                legendary_scene.start_encounter(self.app, lid, self._after_battle)
         elif o.type == "dumpster":
             if o.id in self._opened():
                 self._msg(["Пусто. Тут уже рылись."])
@@ -241,14 +282,8 @@ class WorldScene(Scene):
             item = d.roll_item(self.district)
             qty = 2 if item == "box" else 1
             st.add_item(item, qty)
-            bus = getattr(self.app, "events", None)
-            if bus:
-                bus.emit("item_found", item=item)
             self._msg([f"В баке нашлось: {d.items[item]['name']} x{qty}."])
         elif o.type == "pc":
-            bus = getattr(self.app, "events", None)
-            if bus:
-                bus.emit("pc_open")
             self._msg(["Выброшенный системник. Экран мигает, а внутри - все твои существа."], on_done=lambda: self.app.push(PCScene(self.app)))
         elif o.type == "trader":
             self._msg(["Меняла: Есть что обменять? Кое-кто от обмена... меняется."], on_done=lambda: self.app.push(TradeScene(self.app)))
@@ -290,6 +325,18 @@ class WorldScene(Scene):
             elif o.type == "dumpster":
                 opened = o.id in self._opened()
                 drawables.append((o.y * T, lambda sx=sx, sy=sy, op=opened: self._dumpster(surf, sx, sy, op)))
+            elif o.type == "feeder":
+                n = min(legendary.entry(st, o.props["legendary"])["progress"], 12)
+                drawables.append((o.y * T, lambda sx=sx, sy=sy, n=n: self._feeder(surf, sx, sy, n, self.time)))
+            elif o.type == "saucer":
+                filled = legendary.is_filled(st, o.props["legendary"], int(o.props["index"]))
+                drawables.append((o.y * T, lambda sx=sx, sy=sy, f=filled: self._saucer(surf, sx, sy, f)))
+            elif o.type == "legendary_spot":
+                if legendary.refresh(st, o.props["legendary"])["status"] == "summoned":
+                    if self.app.data.legendaries[o.props["legendary"]].get("look") == "cat":
+                        drawables.append((o.y * T, lambda sx=sx, sy=sy: self._cat(surf, sx, sy)))
+                    else:
+                        drawables.append((o.y * T, lambda sx=sx, sy=sy: draw_person(surf, sx, sy, "left", (150, 150, 165), (120, 170, 220))))
             elif o.type == "pc":
                 drawables.append((o.y * T, lambda sx=sx, sy=sy: self._pc(surf, sx, sy)))
             elif o.type == "trader":
@@ -297,6 +344,9 @@ class WorldScene(Scene):
             elif o.type in ("trainer", "leader"):
                 tid = o.props["trainer_id"]
                 drawables.append((o.y * T, lambda sx=sx, sy=sy, o=o, tid=tid: draw_person(surf, sx, sy, o.props.get("facing", "down"), COATS.get(tid, (120, 120, 120)), (120, 30, 30) if o.type == "leader" else (40, 40, 50))))
+        for mx, my in self.mirages:                              # миражи выглядят как настоящие предметы
+            if int(self.time * 3) % 7:
+                drawables.append((my * T - 1, lambda sx=mx * T - cx, sy=my * T - cy: self._item(surf, sx, sy)))
         drawables.append((py, lambda: draw_person(surf, int(px - cx), int(py - cy), self.face, COATS["player"])))
         for _, fn in sorted(drawables, key=lambda d: d[0]):
             fn()
@@ -308,10 +358,53 @@ class WorldScene(Scene):
                         i = gid - ts["first"]
                         surf.blit(self.sheet, (tx * T - cx, ty * T - cy), ((i % ts["columns"]) * ts["tw"], (i // ts["columns"]) * ts["th"], T, T))
 
+        if legendary.hallucinating(self.app.data, st):           # бред: цветной туман и «белочки» по краям экрана
+            self._hallu_overlay(surf)
         if self.banner > 0:                                     # название района при входе
             name = self.app.data.districts[self.district]["name"]
             panel(surf, (8, 8, 20 + len(name) * 11, 28))
             text(surf, name, 18, 13, 16, INK, True)
+
+    def _hallu_overlay(self, surf):
+        t = self.time
+        ov = pygame.Surface(VIEW, pygame.SRCALPHA)
+        ov.fill((120, 70, 170, int(28 + 30 * (0.5 + 0.5 * math.sin(t * 2)))))
+        surf.blit(ov, (0, 0))
+        for k in range(5):                                       # бегающие белочки: тело, хвост, глаз
+            x = VIEW[0] / 2 + math.cos(t * 0.7 + k * 1.9) * (150 + 40 * math.sin(t + k))
+            y = VIEW[1] / 2 + math.sin(t * 0.9 + k * 2.3) * (100 + 30 * math.cos(t * 1.3 + k))
+            pygame.draw.ellipse(surf, (150, 90, 50), (int(x), int(y), 12, 8))
+            pygame.draw.ellipse(surf, (190, 120, 70), (int(x) - 7, int(y) - 7, 9, 14))
+            pygame.draw.circle(surf, (20, 20, 20), (int(x) + 9, int(y) + 2), 1)
+
+    @staticmethod
+    def _saucer(surf, x, y, filled):
+        pygame.draw.ellipse(surf, (235, 235, 235), (x + 6, y + 18, 20, 10))
+        pygame.draw.ellipse(surf, INK, (x + 6, y + 18, 20, 10), 2)
+        pygame.draw.ellipse(surf, (245, 245, 255) if filled else (180, 180, 185), (x + 9, y + 20, 14, 5))
+
+    @staticmethod
+    def _cat(surf, x, y):                       # лысый кот: розоватое тело, большие уши, прищуренные глаза
+        pygame.draw.ellipse(surf, (60, 60, 60), (x + 5, y + 25, 22, 6))
+        pygame.draw.ellipse(surf, (232, 190, 178), (x + 7, y + 13, 18, 14))
+        pygame.draw.circle(surf, (232, 190, 178), (x + 16, y + 11), 7)
+        pygame.draw.polygon(surf, (222, 170, 160), [(x + 9, y + 8), (x + 8, y), (x + 14, y + 5)])
+        pygame.draw.polygon(surf, (222, 170, 160), [(x + 23, y + 8), (x + 24, y), (x + 18, y + 5)])
+        pygame.draw.line(surf, INK, (x + 12, y + 11), (x + 14, y + 11), 2)
+        pygame.draw.line(surf, INK, (x + 18, y + 11), (x + 20, y + 11), 2)
+        pygame.draw.polygon(surf, (222, 150, 150), [(x + 15, y + 14), (x + 17, y + 14), (x + 16, y + 15)])
+
+    @staticmethod
+    def _feeder(surf, x, y, n, t):
+        pygame.draw.rect(surf, (120, 90, 60), (x + 5, y + 18, 22, 10))               # лавка-кормушка с крошками
+        pygame.draw.rect(surf, INK, (x + 5, y + 18, 22, 10), 2)
+        for i in range(4):
+            pygame.draw.rect(surf, (225, 205, 150), (x + 9 + i * 5, y + 16, 3, 2))
+        for k in range(n):                                                           # стая растёт с каждой скормленной коркой
+            a = k * 2.4 + t * (0.4 + 0.05 * (k % 3))
+            px, py = x + 16 + math.cos(a) * (10 + 3 * (k % 4)), y + 20 + math.sin(a) * (5 + 2 * (k % 3))
+            pygame.draw.ellipse(surf, (150, 160, 175), (int(px) - 4, int(py) - 3, 8, 6))
+            pygame.draw.circle(surf, (110, 120, 140), (int(px) + 3, int(py) - 3), 2)
 
     @staticmethod
     def _item(surf, x, y):
@@ -349,7 +442,7 @@ class PauseScene(Scene):
     def __init__(self, app, world):
         super().__init__(app)
         self.world = world
-        self.items = ["Команда", "Сумка", "Бомждекс", "Крафт", "Сохранить", "Полный экран", "В главное меню", "Выйти из игры", "Закрыть"]
+        self.items = ["Команда", "Сумка", "Бомждекс", "Крафт", "Сохранить", "Настройки", "В главное меню", "Выйти из игры", "Закрыть"]
         self.menu = Menu(self.items)
 
     def handle(self, a):
@@ -369,8 +462,8 @@ class PauseScene(Scene):
                 app.push(CraftScene(app))
             elif it == "Сохранить":
                 app.push(SlotScene(app, "save", prepare=self.world.sync_pos))
-            elif it == "Полный экран":
-                app.toggle_fullscreen()
+            elif it == "Настройки":
+                app.push(SettingsScene(app))
             elif it == "В главное меню":
                 ask_exit(app, True)
             elif it == "Выйти из игры":

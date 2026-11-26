@@ -4,7 +4,7 @@ import pygame
 from game.scenes.base import MessageScene, Scene
 from game.scenes.evolution_scene import EvolutionScene
 from game.battle import stats as S
-from game.systems import evolution, fusion, moveset, trade
+from game.systems import evolution, fusion, legendary, moveset, trade
 from game.ui.sprites import creature_sprite
 from game.ui.widgets import INK, PAPER, SHADE, Menu, font, hp_bar, panel, text, wrap
 
@@ -383,6 +383,11 @@ class DexScene(Scene):
                 text(surf, ln, 244, 268 + k * 14, 12, (90, 60, 40))
         else:
             text(surf, "Не встречен", 300, 150, 16)
+            lid = legendary.for_species(d, sid)
+            if lid and d.legendaries[lid].get("rumor"):
+                text(surf, "Слух:", 244, 190, 13, (150, 100, 20), True)
+                for k, ln in enumerate(wrap(d.legendaries[lid]["rumor"], 214, 12)[:6]):
+                    text(surf, ln, 244, 208 + k * 15, 12)
 
 
 class CraftScene(Scene):
@@ -444,6 +449,12 @@ class BagScene(Scene):
                 kind = self.app.data.items[self.inv[self.menu.i][0]]["kind"]
                 if kind in ("heal", "cure", "evolution"):
                     self.stage = "target"
+                elif kind == "ritual":
+                    used, lines = legendary.use_ritual_item(self.app.data, self.app.state, self.inv[self.menu.i][0])
+                    if used:
+                        self.app.state.bag[self.inv[self.menu.i][0]] -= 1
+                    self.app.push(MessageScene(self.app, lines))
+                    self.refresh()
                 else:
                     self.app.push(MessageScene(self.app, ["Это пригодится в бою."]))
         else:

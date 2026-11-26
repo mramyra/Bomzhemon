@@ -1,5 +1,6 @@
 from game.scenes.base import MessageScene, Scene
 from game.scenes.debug_hub import HubScene
+from game.scenes.intro import IntroScene
 from game.scenes.saveload import SlotScene, fmt_time, slot_title
 from game.scenes.world import WorldScene
 from game.systems import save
@@ -39,7 +40,7 @@ class TitleScene(Scene):
         keep = self.items[self.menu.i] if self.items else None
         slots = [(s, m) for s, m in save.list_slots(data=app.data) if m is not None]
         self.latest = save.latest_slot(data=app.data)
-        self.items = (["Продолжить"] if self.latest is not None else []) + (["Загрузить"] if slots else []) + ["Новая игра", "Отладочный хаб", "Выход"]
+        self.items = (["Продолжить"] if self.latest is not None else []) + (["Загрузить"] if slots else []) + ["Новая игра", "Отладочный хаб", "Об игре", "Выход"]
         self.menu = Menu(self.items)
         if keep in self.items:
             self.menu.i = self.items.index(keep)
@@ -71,6 +72,8 @@ class TitleScene(Scene):
             app.push(SlotScene(app, "load", on_done=lambda st: enter_world(app, st)))
         elif it == "Новая игра":
             app.push(StarterScene(app))
+        elif it == "Об игре":
+            app.push(IntroScene(app, "about"))
         elif it == "Отладочный хаб":
             d, st = app.data, PlayerState()
             st.add_creature(d.make_creature("shchenok", 12))

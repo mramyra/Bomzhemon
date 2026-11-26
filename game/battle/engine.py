@@ -26,9 +26,11 @@ def stage_mult(s):
 
 
 class Side:
-    def __init__(self, name, party):
+    def __init__(self, name, party, lead=None):
+        """lead - номер того, кто выходит первым; если он не годится (вырублен/нет такого), выходит первый живой."""
         self.name, self.party = name, party
-        self.active = next(i for i, c in enumerate(party) if c.hp > 0)
+        ok = isinstance(lead, int) and 0 <= lead < len(party) and party[lead].hp > 0
+        self.active = lead if ok else next(i for i, c in enumerate(party) if c.hp > 0)
         self.reset()
 
     @property
@@ -45,10 +47,10 @@ class Side:
 
 
 class Battle:
-    def __init__(self, data, player_party, enemy_party, wild=False, bag=None, rng=None, enemy_name=None):
+    def __init__(self, data, player_party, enemy_party, wild=False, bag=None, rng=None, enemy_name=None, can_run=True, lead=None):
         self.data, self.rng = data, rng or random.Random()
-        self.player, self.enemy = Side("player", player_party), Side("enemy", enemy_party)
-        self.wild, self.bag = wild, bag if bag is not None else {}
+        self.player, self.enemy = Side("player", player_party, lead), Side("enemy", enemy_party)
+        self.wild, self.bag, self.can_run = wild, bag if bag is not None else {}, can_run
         self.enemy_name = enemy_name or "Враг"
         self.over, self.result, self.awaiting_switch = False, None, False
         self.caught, self.run_attempts, self.turn = None, 0, 0
@@ -64,16 +66,29 @@ class Battle:
         return {"side": side.name, "species": m.species_id, "name": m.name, "level": m.level,
                 "hp": m.hp, "max": m.max_hp, "status": m.status}
 
-    def start(self):
+    def start_enemy(self):
+        """События появления врага (экран боя показывает его первым)."""
         ev = []
         if self.wild:
             self.msg(ev, f"Из кустов вылез дикий {self.enemy.mon.name}!")
         else:
             self.msg(ev, f"{self.enemy_name} хочет подраться!")
         ev.append({"t": "switch_in", **self.snapshot(self.enemy)})
+        return ev
+
+    def start_player(self, lead=None):
+        """Выход нашего бойца. lead - кого выпустить (должен быть жив), иначе тот, кто назначен при создании боя."""
+        ev = []
+        if isinstance(lead, int) and 0 <= lead < len(self.player.party) and self.player.party[lead].hp > 0 and lead != self.player.active:
+            self.player.active = lead
+            self.player.reset()
+            self.participants = {id(self.player.mon)}
         ev.append({"t": "switch_in", **self.snapshot(self.player)})
         self.msg(ev, f"Вперёд, {self.player.mon.name}!")
         return ev
+
+    def start(self):
+        return self.start_enemy() + self.start_player()
 
     def eff_stat(self, side, key):
         v = side.mon.stat(key) * stage_mult(side.stages[key])
@@ -136,6 +151,9 @@ class Battle:
         if k == "run":
             if not self.wild:
                 self.msg(ev, "От бомжлидера не убежать!")
+                return False
+            if not self.can_run:
+                self.msg(ev, "Он смотрит тебе прямо в глаза. Не убежать!")
                 return False
             return True
         if k == "item":

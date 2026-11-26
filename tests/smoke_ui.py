@@ -35,6 +35,12 @@ class FakeImg(MagicMock):    # картинка-заглушка: размер �
     def get_size(self):
         return (64, 64)
 
+    def get_width(self):
+        return 64
+
+    def get_height(self):
+        return 64
+
 
 _pg.transform = types.SimpleNamespace(smoothscale=lambda img, size: FakeImg(), scale=lambda img, size: FakeImg(), flip=lambda img, x, y: FakeImg())
 _pg.mask = types.SimpleNamespace(from_surface=lambda surf: types.SimpleNamespace(to_surface=lambda **kw: FakeImg()))
@@ -44,7 +50,7 @@ import game.ui.widgets as W  # noqa: E402
 
 class FakeFont:
     def size(self, t): return (len(str(t)) * 7, 14)
-    def render(self, *a, **k): return MagicMock()
+    def render(self, *a, **k): return FakeImg()
 
 
 W.font = lambda size=16, bold=False: FakeFont()
@@ -68,6 +74,16 @@ SAVE.SAVE_DIR = Path(tempfile.mkdtemp(prefix="bomzhemon_smoke_"))   # тест �
 import game.scenes.title as TITLE  # noqa: E402
 import game.scenes.exit_flow as EXIT  # noqa: E402
 import game.scenes.transition as TRANS  # noqa: E402
+import game.scenes.intro as INTRO  # noqa: E402
+import game.scenes.lead_select as LEAD  # noqa: E402
+import game.scenes.flow as FLOW  # noqa: E402
+LEAD.creature_sprite = SP.creature_sprite
+from game.world.mapdata import DIRS as MAPDIRS  # noqa: E402
+import game.scenes.battle_scene as BATTLE  # noqa: E402
+import game.scenes.lead_select as LEAD  # noqa: E402
+LEAD.creature_sprite = SP.creature_sprite
+import game.scenes.settings as SETTINGS  # noqa: E402
+import game.scenes.flow as FLOW  # noqa: E402
 import game.scenes.evolution_scene as EVOS  # noqa: E402
 EVOS.creature_sprite = SP.creature_sprite
 import game.scenes.pc as PCS  # noqa: E402
@@ -113,6 +129,15 @@ class CONSOLE_BATTLE_STUB:      # заглушка боя для проверк�
     def update(self, dt): pass
     def draw(self, s): pass
     def handle(self, a): pass
+
+
+def app_data_creature(sid, level):
+    return GameData().make_creature(sid, level)
+
+
+def legendary_hallu(app):
+    from game.systems import legendary
+    return legendary.hallucinating(app.data, app.state)
 
 
 def main():
@@ -231,7 +256,7 @@ def main():
     app = FakeApp()
     app.state = None
     app.replace(TITLE.TitleScene(app))
-    assert app.stack[-1].items == ["Новая игра", "Отладочный хаб", "Выход"]             # сохранений нет - продолжить недоступно
+    assert app.stack[-1].items == ["Новая игра", "Отладочный хаб", "Об игре", "Выход"]             # сохранений нет - продолжить недоступно
     press(app, "ok", "right", "ok")                                                       # новая игра, выбрать второго стартового
     assert isinstance(app.stack[-1], SCREENS.MessageScene)
     press(app, "ok", "ok", "ok")
@@ -518,6 +543,269 @@ def main():
     WORLD.migrate_flags(app.state)
     assert "checkpoint" not in app.state.flags
     print("OK: переход между локациями")
+    # легендарные: кормёжка -> король у кормушки -> бой без побега -> поимка / уход; бессонница, бред, одеколон, бочка
+    def stand_facing(w, obj):
+        reach = w.map.reachable()
+        for name, (dx, dy) in MAPDIRS.items():
+            tile = (obj.x - dx, obj.y - dy)
+            if tile in reach and not w._blocked(*tile):
+                w.x, w.y, w.face, w.moving = tile[0], tile[1], name, None
+                return
+        raise AssertionError("нет подхода к объекту")
+
+    def settle(app, w, limit=60):
+        for _ in range(limit):
+            top = app.stack[-1]
+            if top is w or isinstance(top, BATTLE.BattleScene):
+                return top
+            top.update(0.05); top.draw(MagicMock())
+            top.handle("ok")
+        raise AssertionError("сцены не закончились")
+
+    def fresh_world(party):
+        app = FakeApp(); app.state.party[:] = party
+        w = WORLD.WorldScene(app); app.replace(w)
+        w.travel("vokzal", "from_dump")
+        return app, w
+
+    app, w = fresh_world([app_data_creature("pes", 20)])
+    feeder, spot = w.map.objects_of("feeder")[0], w.map.objects_of("legendary_spot")[0]
+    app.state.bag["bread_crust"] = 12
+    stand_facing(w, feeder); w._interact(); settle(app, w)                   # птицы в команде нет: голуби не подпускают
+    assert app.state.bag["bread_crust"] == 12
+    app.state.party.append(app_data_creature("ptenets", 8))
+    for i in range(10):
+        stand_facing(w, feeder); w._interact()
+        assert type(app.stack[-1]).__name__ == "ChoiceScene"
+        settle(app, w)
+    assert app.state.bag["bread_crust"] == 2 and app.state.flags["legendary"]["golubiny_korol"]["status"] == "summoned"
+    assert w._blocked(spot.x, spot.y)                                          # король стоит у кормушки
+    w.draw(MagicMock())
+    stand_facing(w, spot); w._interact()
+    top = settle(app, w)
+    assert isinstance(top, BATTLE.BattleScene) and top.b.enemy.mon.species_id == "golubiny_korol" and top.b.can_run is False
+    assert top.b.enemy.mon.level == 30 and sum(1 for v in top.b.enemy.mon.iv.values() if v == 31) >= 3 or app.data.flat_stats
+    top.b.submit(("run",)); assert not top.b.over                              # убежать нельзя
+    b = top.b; b.caught = b.enemy.mon; b.over, b.result = True, "caught"
+    app.pop(); top.on_done("caught")
+    settle(app, w)
+    assert app.state.flags["legendary"]["golubiny_korol"]["status"] == "caught"
+    assert "golubiny_korol" in [c.species_id for c in app.state.party + app.state.storage] and not w._blocked(spot.x, spot.y)
+    # победа без поимки: король ушёл до следующего значка, кормушка снова работает после значка
+    app, w = fresh_world([app_data_creature("pes", 20), app_data_creature("ptenets", 8)])
+    app.state.flags["legendary"] = {"golubiny_korol": {"status": "summoned", "progress": 10, "retry_badges": 0}}
+    stand_facing(w, w.map.objects_of("legendary_spot")[0]); w._interact()
+    top = settle(app, w)
+    app.pop(); top.on_done("win")
+    settle(app, w)
+    assert app.state.flags["legendary"]["golubiny_korol"]["status"] == "gone" and not w._blocked(spot.x, spot.y)
+    # бессонница: подсказка на 300-м шаге, призыв на 500-м, миражи и туман не роняют отрисовку
+    app, w = fresh_world([app_data_creature("pes", 20), app_data_creature("kot", 10)])
+    app.state.flags["steps_awake"] = 299
+    assert w._after_step() is True and type(app.stack[-1]).__name__ == "MessageScene" and "бочк" in app.stack[-1].lines[1]
+    settle(app, w)
+    for i in range(25):
+        w.x, w.y = w.map.start()
+        app.state.flags["steps_total"] = 5 * (i + 1) - 1
+        w._after_step()
+        w.draw(MagicMock())
+    assert 0 < len(w.mirages) <= 4
+    app.state.flags["steps_awake"] = 499
+    assert w._after_step() is True
+    top = settle(app, w)
+    assert isinstance(top, BATTLE.BattleScene) and top.b.enemy.mon.species_id == "belochka" and top.b.can_run is False
+    app.pop(); top.on_done("lose")
+    settle(app, w)
+    assert app.state.flags["legendary"]["belochka"]["status"] == "idle" and app.state.flags["steps_awake"] == 0 and w.mirages == []
+    # одеколон из сумки: счётчик прыгает, команда отравлена, предмет тратится; бочка снимает бред
+    app.state.bag["cologne_bottle"] = 1
+    bag = SCREENS.BagScene(app); app.push(bag)
+    bag.menu.i = [k for k, n in bag.inv].index("cologne_bottle")
+    press(app, "ok")
+    assert app.state.bag["cologne_bottle"] == 0 and app.state.flags["steps_awake"] >= 450 and app.state.party[0].status == "psn"
+    press(app, "ok", "ok", "back")                                               # сообщение из двух строк, затем закрыть сумку
+    assert app.stack == [w], [type(x).__name__ for x in app.stack]
+    assert legendary_hallu(app), (app.state.flags.get('legendary'), app.state.flags.get('steps_awake'))
+    barrel = w.map.objects_of("barrel")[0]
+    stand_facing(w, barrel); w._interact()
+    assert "Бред как рукой сняло" in " ".join(app.stack[-1].lines) and app.state.flags["steps_awake"] == 0 and app.state.party[0].status is None
+    settle(app, w)
+    print("OK: легендарные: кормёжка, бессонница, одеколон")
+    # Бингус: три блюдца в двух локациях -> кот у первого блюдца на Свалке -> бой, поимка
+    app = FakeApp(); app.state.party[:] = [app_data_creature("pes", 20)]
+    app.state.bag["milk"] = 5
+    w = WORLD.WorldScene(app); app.replace(w)
+    saucers_dump = {int(o.props["index"]): o for o in w.map.objects_of("saucer")}
+    spot = w.map.objects_of("legendary_spot")[0]
+    for i in (2, 1):                                                          # на Свалке два блюдца
+        stand_facing(w, saucers_dump[i]); w._interact(); assert type(app.stack[-1]).__name__ == "ChoiceScene"
+        settle(app, w)
+    assert app.state.bag["milk"] == 3 and not w._blocked(spot.x, spot.y)
+    stand_facing(w, saucers_dump[2]); w._interact(); settle(app, w)          # уже налито - молоко не тратится
+    assert app.state.bag["milk"] == 3
+    w.travel("vokzal", "from_dump")                                          # третье блюдце на Вокзале
+    s3 = w.map.objects_of("saucer")[0]
+    assert int(s3.props["index"]) == 3
+    stand_facing(w, s3); w._interact(); settle(app, w)
+    assert app.state.flags["legendary"]["bingus"]["status"] == "summoned" and app.state.bag["milk"] == 2
+    w.draw(MagicMock())
+    w.travel("dump", "from_vokzal")                                          # вернулись на Свалку: кот у первого блюдца
+    assert w._blocked(spot.x, spot.y)
+    w.draw(MagicMock())
+    stand_facing(w, spot); w._interact()
+    top = settle(app, w)
+    assert isinstance(top, BATTLE.BattleScene) and top.b.enemy.mon.species_id == "bingus" and top.b.can_run is False and top.b.enemy.mon.level == 24
+    b = top.b; b.caught = b.enemy.mon; b.over, b.result = True, "caught"
+    app.pop(); top.on_done("caught")
+    settle(app, w)
+    assert app.state.flags["legendary"]["bingus"]["status"] == "caught" and "bingus" in [c.species_id for c in app.state.party + app.state.storage]
+    print("OK: Бингус: молочный след")
+    # выбор первого бойца в начале боя: окно после появления врага, вверх/вниз, Z; без окна при одном живом или если выключено
+    def new_battle(app, kind="wild"):
+        if kind == "wild":
+            FLOW.start_wild(app, "dump", foe=app.data.make_creature("khomechennok", 5))
+        else:
+            FLOW.start_trainer(app, "granny_zina")
+        return app.stack[-1]
+
+    def to_lead_window(app):
+        bs = app.stack[-1]
+        assert isinstance(bs, BATTLE.BattleScene) and bs.lead_pending and bs.disp["player"] is None
+        for _ in range(10):                                         # прочитать "Из кустов вылез..." (враг уже виден)
+            if isinstance(app.stack[-1], LEAD.LeadSelectScene):
+                break
+            assert bs.disp["enemy"] is not None or bs.wait_key
+            bs.update(0.05); bs.handle("ok")
+        assert isinstance(app.stack[-1], LEAD.LeadSelectScene)
+        return bs, app.stack[-1]
+
+    app = FakeApp(); app.state.party[:] = [app_data_creature("krysa", 10), app_data_creature("pes", 12), app_data_creature("kotenok", 8)]
+    new_battle(app)
+    bs, win = to_lead_window(app)
+    assert win.menu.i == 0 and win.foe_text.startswith("Дикий Хомеченнок")
+    win.draw(MagicMock())
+    press(app, "down", "down", "up")                                 # выбрали Пса (номер 1)
+    assert win.menu.i == 1
+    press(app, "ok")
+    assert app.stack[-1] is bs and bs.b.player.mon.species_id == "pes" and bs.disp["player"]["species"] == "pes" and "Вперёд, Пес" in bs.msg
+    # вырубленного выбрать нельзя
+    app = FakeApp(); app.state.party[:] = [app_data_creature("krysa", 10), app_data_creature("pes", 12), app_data_creature("kotenok", 8)]
+    app.state.party[1].hp = 0
+    new_battle(app); bs, win = to_lead_window(app)
+    press(app, "down", "ok")
+    assert type(app.stack[-1]).__name__ == "MessageScene" and win.menu.i == 1 and "вырублен" in app.stack[-1].lines[0]
+    press(app, "ok", "down", "ok")                                   # Пёс не годится, берём Котёнка
+    assert bs.b.player.mon.species_id == "kotenok"
+    # X - первый живой; тренер тоже даёт выбор; легендарное тоже
+    app = FakeApp(); app.state.party[:] = [app_data_creature("krysa", 10), app_data_creature("pes", 12), app_data_creature("kot", 11)]
+    app.state.party[0].hp = 0
+    new_battle(app, "trainer"); bs, win = to_lead_window(app)
+    assert win.menu.i == 1 and "Баба Зина" in win.foe_text
+    press(app, "up", "back")
+    assert bs.b.player.mon.species_id == "pes" and not bs.b.wild
+    # один живой - окна нет; настройка выключает окно; бой стартует как раньше
+    app = FakeApp(); app.state.party[:] = [app_data_creature("krysa", 10), app_data_creature("pes", 12)]
+    app.state.party[1].hp = 0
+    top = new_battle(app)
+    assert isinstance(top, BATTLE.BattleScene) and not top.lead_pending and top.b.player.mon.species_id == "krysa"
+    app = FakeApp(); app.state.party[:] = [app_data_creature("krysa", 10), app_data_creature("pes", 12)]
+    sett = SETTINGS.SettingsScene(app); app.push(sett)
+    sett.draw(MagicMock())
+    sett.menu.i = 2; press(app, "ok")
+    assert app.state.flags["ask_lead"] is False
+    top = new_battle(app)
+    assert not top.lead_pending and top.b.player.mon.species_id == "krysa"
+    app.stack.clear(); app.push(sett)
+    sett.menu.i = 2; press(app, "ok")
+    assert app.state.flags["ask_lead"] is True
+    sett.menu.i = 0; press(app, "ok"); assert app.fullscreen is True
+    sett.menu.i = 3; press(app, "ok"); assert sett not in app.stack
+    SAVE.save(app.state, 3); assert SAVE.load(app.data, 3).flags["ask_lead"] is True; SAVE.delete(3)
+    # вверх с первого - на последнего (по кругу)
+    app = FakeApp(); app.state.party[:] = [app_data_creature("pes", 10), app_data_creature("kot", 11), app_data_creature("krysa", 12), app_data_creature("ptenets", 13)]
+    new_battle(app); bs, win = to_lead_window(app)
+    press(app, "up"); assert win.menu.i == 3
+    press(app, "down"); assert win.menu.i == 0
+    press(app, "up", "up"); assert win.menu.i == 2
+    press(app, "ok")
+    assert bs.b.player.mon is app.state.party[2] and [c.species_id for c in app.state.party] == ["pes", "kot", "krysa", "ptenets"]   # порядок команды не меняется
+    # легендарное: сценка -> показался враг -> выбор -> бой без побега
+    from game.scenes import legendary_scene as LEG
+    app = FakeApp(); app.state.party[:] = [app_data_creature("pes", 10), app_data_creature("kot", 11)]
+    w = WORLD.WorldScene(app); app.replace(w)
+    LEG.start_encounter(app, "belochka", w._after_battle)
+    top = settle(app, w)
+    assert isinstance(top, BATTLE.BattleScene) and top.b.can_run is False and top.lead_pending
+    app.stack.clear()
+    # настройка из паузы переключается и сохраняется вместе с игрой
+    app = FakeApp(); app.state.party[:] = [app_data_creature("pes", 10), app_data_creature("kot", 11)]
+    w = WORLD.WorldScene(app); app.replace(w)
+    pause_pick(app, "Настройки")
+    st_scene = app.stack[-1]
+    assert isinstance(st_scene, SETTINGS.SettingsScene)
+    st_scene.menu.i = 2; press(app, "ok")
+    assert app.state.flags["ask_lead"] is False
+    SAVE.save(app.state, 3); assert SAVE.load(app.data, 3).flags["ask_lead"] is False; SAVE.delete(3)
+    press(app, "back"); assert isinstance(app.stack[-1], WORLD.PauseScene)
+    print("OK: выбор первого бойца")
+    # титры: запуск, пропуск, листание, ускорение, «Об игре» из меню
+    def run_intro(app, scene, dt=0.1, limit=2000):
+        steps = 0
+        while scene in app.stack and steps < limit:
+            scene.update(dt); scene.draw(MagicMock()); steps += 1
+        assert scene not in app.stack, "титры не закончились"
+        return steps
+
+    app = FakeApp(); app.state = None
+    log = []
+    for n in ("intro_start", "intro_card", "intro_skip", "intro_end"):
+        app.events.on(n, lambda _n=n, **kw: log.append((_n, kw.get("kind", kw.get("mode")))))
+    app.replace(TITLE.TitleScene(app))
+    intro = INTRO.IntroScene(app, "launch"); app.push(intro)
+    kinds = [s["kind"] for s in intro.steps]
+    assert kinds == app.data.credits["order"]
+    n = run_intro(app, intro)
+    assert isinstance(app.stack[-1], TITLE.TitleScene)                          # по окончании - главное меню
+    assert [x for x in log if x[0] == "intro_card"] == [("intro_card", k) for k in kinds] and log[0] == ("intro_start", "launch") and log[-1] == ("intro_end", "launch")
+    assert not any(x[0] == "intro_skip" for x in log)
+    # Esc пропускает всё сразу
+    log.clear()
+    intro = INTRO.IntroScene(app, "launch"); app.push(intro)
+    for _ in range(3):
+        intro.update(0.1); intro.draw(MagicMock())
+    intro.handle("back")
+    assert intro not in app.stack and isinstance(app.stack[-1], TITLE.TitleScene) and ("intro_skip", "launch") in log and log[-1] == ("intro_end", "launch")
+    # Z листает карточки: studio -> logo -> roll -> disclaimer -> выход
+    intro = INTRO.IntroScene(app, "launch"); app.push(intro)
+    seen = [intro.step["kind"]]
+    while intro in app.stack:
+        intro.handle("ok")
+        if intro in app.stack:
+            seen.append(intro.step["kind"])
+    assert seen == kinds
+    # стрелка вниз ускоряет бегущую строку в несколько раз
+    def roll_steps(held):
+        a = FakeApp(); a.state = None; a.held = set(held)
+        sc = INTRO.IntroScene(a, "about"); a.push(sc)
+        assert sc.step["kind"] == "roll"
+        cnt = 0
+        while sc.step["kind"] == "roll" and sc in a.stack:
+            sc.update(0.05); cnt += 1
+        return cnt
+    slow, fast = roll_steps(()), roll_steps({"down"})
+    assert fast * 3 < slow
+    # «Об игре» из главного меню: только бегущая строка и дисклеймер, после неё снова меню
+    app = FakeApp(); app.state = None
+    SAVE.delete(1); SAVE.delete(2); SAVE.delete(3); SAVE.delete(0)
+    app.replace(TITLE.TitleScene(app))
+    title = app.stack[-1]
+    title.menu.i = title.items.index("Об игре")
+    press(app, "ok")
+    about = app.stack[-1]
+    assert isinstance(about, INTRO.IntroScene) and [s["kind"] for s in about.steps] == app.data.credits["about_order"]
+    run_intro(app, about)
+    assert app.stack == [title]
+    print("OK: титры")
     # закрытие окна (крестик / Alt+F4)
     app = FakeApp(); app.state = None
     app.replace(TITLE.TitleScene(app))

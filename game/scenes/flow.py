@@ -44,11 +44,11 @@ def _run(app, battle, tid, on_finish):
     app.push(BattleScene(app, battle, done))
 
 
-def start_wild(app, district, on_finish=None, foe=None):
+def start_wild(app, district, on_finish=None, foe=None, can_run=True):
     st, d = app.state, app.data
     foe = foe or d.roll_encounter(district)
     st.seen.add(foe.species_id)
-    _run(app, Battle(d, st.party, [foe], wild=True, bag=st.bag), None, on_finish)
+    _run(app, Battle(d, st.party, [foe], wild=True, bag=st.bag, can_run=can_run), None, on_finish)
 
 
 def start_trainer(app, tid, on_finish=None):

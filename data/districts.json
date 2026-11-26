@@ -140,6 +140,10 @@
    {
     "item": "ooze",
     "weight": 3
+   },
+   {
+    "item": "cologne_bottle",
+    "weight": 4
    }
   ]
  },
@@ -284,6 +288,10 @@
    {
     "item": "ooze",
     "weight": 3
+   },
+   {
+    "item": "cologne_bottle",
+    "weight": 4
    }
   ]
  }

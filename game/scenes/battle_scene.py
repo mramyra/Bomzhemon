@@ -4,6 +4,7 @@ import pygame
 
 from game.battle.engine import Battle
 from game.scenes.base import Scene
+from game.scenes.lead_select import LeadSelectScene
 from game.ui.sprites import creature_sprite
 from game.ui.widgets import INK, PAPER, SHADE, Menu, font, hp_bar, panel, text, wrap, arrow
 
@@ -197,11 +198,14 @@ class BattleScene(Scene):
     blocks_console = True   # во время боя консоль не открывается
     is_battle = True
 
-    def __init__(self, app, battle: Battle, on_done):
+    def __init__(self, app, battle: Battle, on_done, ask_lead=True):
+        """ask_lead: спрашивать, кем начать бой (если живых больше одного и не выключено в настройках)."""
         super().__init__(app)
         self.b, self.on_done = battle, on_done
+        alive = [c for c in battle.player.party if c.hp > 0]
+        self.lead_pending = bool(ask_lead and len(alive) > 1 and app.state.flags.get("ask_lead", True))
         self.disp = {"player": None, "enemy": None}
-        self.queue = battle.start()
+        self.queue = battle.start_enemy() if self.lead_pending else battle.start()
         self.phase, self.msg, self.wait_key, self.anim = "play", "", False, None
         self.catch_anim = None
         self._fled_sound_played = False
@@ -280,6 +284,12 @@ class BattleScene(Scene):
                             bus.emit("battle_flee")
                             self._fled_sound_played = True
         # события кончились
+        if self.lead_pending:                    # враг показался - теперь выбираем, кто выйдет первым
+            self.lead_pending, self.phase, self.msg = False, "lead", ""
+            foe = self.b.enemy.mon
+            foe_text = f"Дикий {foe.name} Lv{foe.level}" if self.b.wild else f"{self.b.enemy_name} ({len(self.b.enemy.party)} бойц.)"
+            self.app.push(LeadSelectScene(self.app, self._lead_chosen, foe_text))
+            return
         if self.b.over:
             self.app.pop()
             self.on_done(self.b.result)
@@ -289,9 +299,16 @@ class BattleScene(Scene):
             self.phase, self.msg = "choose", f"Что делать, {self.b.player.mon.name}?"
             self.main.i = 0
 
+<<<<<<< HEAD
     def _on_catch_success(self):
         if self.disp.get("enemy"):
             self.disp["enemy"]["gone"] = True
+=======
+    def _lead_chosen(self, index):
+        self.queue = self.b.start_player(index)
+        self.phase = "play"
+        self._next()
+>>>>>>> 775e95b (intro credits legendary and one more maybe)
 
     def _submit(self, action):
         self.queue = self.b.submit(action)
