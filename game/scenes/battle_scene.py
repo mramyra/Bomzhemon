@@ -22,29 +22,71 @@ class BattleScene(Scene):
         self.main = Menu(["БОЙ", "СУМКА", "КОМАНДА", "БЕЖАТЬ"], cols=2)
         self.moves = self.party = self.bag = None
         self.bag_item = None
+        bus = getattr(app, "events", None)
+        if bus:
+            bus.emit("battle_start", wild=battle.wild, enemy_name=battle.enemy_name)
         self._next()
 
     # ------------------------------------------------ воспроизведение событий
     def _next(self):
+        bus = getattr(self.app, "events", None)
         while self.queue:
             e = self.queue.pop(0)
             t = e["t"]
             if t == "msg":
                 self.msg, self.wait_key = e["text"], True
+                if bus:
+                    txt = e["text"]
+                    if "Критический удар" in txt:
+                        bus.emit("battle_crit")
+                    elif "Очень эффективно" in txt:
+                        bus.emit("battle_super_effective")
+                    elif "Малоэффективно" in txt:
+                        bus.emit("battle_not_effective")
+                    elif "Промах" in txt:
+                        bus.emit("battle_miss")
                 return
             if t == "hp":
                 d = self.disp[e["side"]]
                 d["hp_shown"] = float(e["from"])
                 self.anim = e
+                if bus:
+                    if e["to"] < e["from"]:
+                        bus.emit("battle_hit", side=e["side"], damage=e["from"] - e["to"])
+                    elif e["to"] > e["from"]:
+                        bus.emit("battle_heal", side=e["side"])
                 return
-            if t in ("switch_in", "level"):
+            if t == "switch_in":
                 self.disp[e["side"]] = dict(e, hp_shown=float(e["hp"]))
+                if bus:
+                    bus.emit("battle_switch", side=e["side"])
+            elif t == "level":
+                self.disp[e["side"]] = dict(e, hp_shown=float(e["hp"]))
+                if bus:
+                    bus.emit("level_up", side=e["side"])
             elif t == "status":
                 self.disp[e["side"]]["status"] = e["status"]
             elif t == "faint":
                 self.disp[e["side"]]["gone"] = True
+                if bus:
+                    bus.emit("battle_faint", side=e["side"])
+            elif t == "catch":
+                if bus:
+                    if e.get("shakes"):
+                        bus.emit("box_shake", count=e["shakes"])
+                    if e.get("ok"):
+                        bus.emit("catch_success")
+                    else:
+                        bus.emit("catch_fail")
             elif t == "end":
-                pass
+                if bus:
+                    res = e.get("result")
+                    if res in ("win", "caught"):
+                        bus.emit("battle_victory")
+                    elif res == "lose":
+                        bus.emit("battle_defeat")
+                    elif res == "fled":
+                        bus.emit("battle_flee")
         # события кончились
         if self.b.over:
             self.app.pop()
@@ -120,6 +162,9 @@ class BattleScene(Scene):
             elif r == "ok" and inv:
                 item = inv[menu.i][0]
                 if self.app.data.items[item]["kind"] == "catch":
+                    bus = getattr(self.app, "events", None)
+                    if bus:
+                        bus.emit("box_throw")
                     self._submit(("item", item))
                 else:
                     self.bag_item = item

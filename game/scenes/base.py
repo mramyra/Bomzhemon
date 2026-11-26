@@ -32,6 +32,10 @@ class MessageScene(Scene):
                 self.app.pop()
                 if self.on_done:
                     self.on_done()
+            else:
+                bus = getattr(self.app, "events", None)
+                if bus:
+                    bus.emit("dialog_next")
 
     def draw(self, surf):
         panel(surf, (8, 232, 464, 80))

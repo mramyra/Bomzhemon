@@ -69,11 +69,15 @@ def arrow(surf, x, y, size=8):
 
 class Menu:
     """Вертикальное или сеточное меню с курсором. handle() возвращает 'ok' / 'back' / None."""
+    events = None
 
-    def __init__(self, items, cols=1):
+    def __init__(self, items, cols=1, events=None):
         self.items, self.cols, self.i = list(items), cols, 0
+        if events is not None:
+            self.events = events
 
     def handle(self, a):
+        prev = self.i
         n, c = len(self.items), self.cols
         if a == "up":
             self.i = self.i - c if self.i - c >= 0 else (n - 1 if c == 1 else self.i)
@@ -84,7 +88,11 @@ class Menu:
         elif a == "right" and c > 1 and self.i % c < c - 1 and self.i + 1 < n:
             self.i += 1
         elif a in ("ok", "back"):
+            if self.events:
+                self.events.emit("ui_select" if a == "ok" else "ui_cancel")
             return a
+        if self.i != prev and self.events:
+            self.events.emit("ui_move")
         return None
 
     def draw(self, surf, x, y, col_w=200, row_h=24, size=16):

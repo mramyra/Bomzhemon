@@ -2,9 +2,11 @@
 
 import pygame
 
+from game.core.audio import AudioManager
 from game.core.data import GameData
 from game.core.events import EventBus
 from game.core.input import key_action
+from game.ui.widgets import Menu
 
 INTERNAL = (480, 320)   # внутреннее разрешение (3:2); дальше масштабируется на окно/экран
 WINDOW_SCALE = 2
@@ -21,6 +23,8 @@ class App:
         self.clock = pygame.time.Clock()
         self.data = GameData()
         self.events = EventBus()        # шина событий (звук и эффекты подписываются здесь)
+        Menu.events = self.events       # меню автоматически шлют события звука ui_move, ui_select, ui_cancel
+        self.audio = AudioManager(self)
         self.state = None               # PlayerState, появляется после новой игры / загрузки
         self.stack = []
         self.held = set()               # удерживаемые направления (для ходьбы)
@@ -51,17 +55,25 @@ class App:
     # ---- стек сцен
     def push(self, scene):
         self.stack.append(scene)
+        self.audio.update_scene_music(scene)
 
     def pop(self):
         if self.stack:
             self.stack.pop()
+            top = self.stack[-1] if self.stack else None
+            if top:
+                self.audio.update_scene_music(top)
+            else:
+                self.audio.stop_music()
 
     def replace(self, scene):
         self.stack = [scene]
+        self.audio.update_scene_music(scene)
 
     def quit(self):
         """Выйти из игры: главный цикл завершится."""
         self.stack.clear()
+        self.audio.stop_music()
 
     def run(self):
         while self.stack:

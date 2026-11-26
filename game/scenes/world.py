@@ -191,6 +191,9 @@ class WorldScene(Scene):
                 item = self.items[o.id]
                 self._picked().append(o.id)
                 st.add_item(item)
+                bus = getattr(self.app, "events", None)
+                if bus:
+                    bus.emit("item_found", item=item)
                 self._msg([f"Нашёл на земле: {self.app.data.items[item]['name']}!"])
                 return
         if m.prop(self.x, self.y, "encounter") and st.has_usable() and self.rng.random() < ENCOUNTER_CHANCE:
@@ -221,6 +224,11 @@ class WorldScene(Scene):
             st.flags["checkpoint"] = {"map": self.district, "x": self.x, "y": self.y}
             self.sync_pos()
             ok = save.autosave(st, location=d.districts[self.district]["name"])
+            bus = getattr(self.app, "events", None)
+            if bus:
+                bus.emit("heal")
+                if ok:
+                    bus.emit("save_game")
             self._msg(["Погрелся у бочки. Команда отдохнула.", "Теперь ты просыпаешься тут, если что." + (" (Автосохранение.)" if ok else "")])
         elif o.type == "dumpster":
             if o.id in self._opened():
@@ -230,8 +238,14 @@ class WorldScene(Scene):
             item = d.roll_item(self.district)
             qty = 2 if item == "box" else 1
             st.add_item(item, qty)
+            bus = getattr(self.app, "events", None)
+            if bus:
+                bus.emit("item_found", item=item)
             self._msg([f"В баке нашлось: {d.items[item]['name']} x{qty}."])
         elif o.type == "pc":
+            bus = getattr(self.app, "events", None)
+            if bus:
+                bus.emit("pc_open")
             self._msg(["Выброшенный системник. Экран мигает, а внутри - все твои существа."], on_done=lambda: self.app.push(PCScene(self.app)))
         elif o.type == "trader":
             self._msg(["Меняла: Есть что обменять? Кое-кто от обмена... меняется."], on_done=lambda: self.app.push(TradeScene(self.app)))

@@ -26,6 +26,8 @@ def go_title(app):
 
 
 class TitleScene(Scene):
+    is_title = True
+
     def __init__(self, app):
         super().__init__(app)
         self.menu, self.items, self.latest, self._poll = Menu([""]), [], None, 0.0

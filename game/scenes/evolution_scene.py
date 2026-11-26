@@ -18,6 +18,7 @@ BG = (14, 16, 30)
 
 class EvolutionScene(Scene):
     blocks_console = True
+    is_evolution = True
 
     def __init__(self, app, creature, into_id, on_done=None, cancellable=True, cause="level", preview=False):
         """cancellable: X отменяет эволюцию до вспышки (для уровня - да, для предмета/обмена - нет).

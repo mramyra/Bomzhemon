@@ -20,6 +20,9 @@ def after_battle(app, b, result, tid=None):
         if tr.get("badge") and tr["badge"] not in st.badges:
             st.badges.append(tr["badge"])
             msgs.append("Получен значок бомжлидера!")
+            bus = getattr(app, "events", None)
+            if bus:
+                bus.emit("badge_obtained", badge=tr["badge"])
     elif result == "lose":
         st.heal_party()
         msgs.append("Тебя откачали. Всё как будто ничего и не было.")
