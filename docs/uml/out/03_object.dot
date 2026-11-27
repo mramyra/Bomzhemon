@@ -1,0 +1,35 @@
+digraph objects {
+rankdir=LR; nodesep=0.35; ranksep=1.1; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+app [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><U><B>app : App</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">fullscreen = False<BR ALIGN="LEFT"/>integer_scale = True<BR ALIGN="LEFT"/>held = {}<BR ALIGN="LEFT"/>stack = [world, battleScene]<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+events [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><U><B>events : EventBus</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">_handlers = {«evolution_start»: [...]}<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+data [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><U><B>data : GameData</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">species = 48 видов<BR ALIGN="LEFT"/>moves = 51 приём<BR ALIGN="LEFT"/>districts = {dump, vokzal}<BR ALIGN="LEFT"/>flat_stats = False<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+state [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><U><B>state : PlayerState</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">money = 120<BR ALIGN="LEFT"/>badges = []<BR ALIGN="LEFT"/>bag = {box: 5, bread_crust: 2}<BR ALIGN="LEFT"/>pos = {map: «dump», x: 14, y: 9}<BR ALIGN="LEFT"/>slot = 2<BR ALIGN="LEFT"/>storage = []<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+world [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><U><B>world : WorldScene</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">district = «dump»<BR ALIGN="LEFT"/>x = 14,  y = 9<BR ALIGN="LEFT"/>face = «down»<BR ALIGN="LEFT"/>banner = 0.0<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+map [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E9F7E9"><TR><TD ALIGN="CENTER"><U><B>dump : MapData</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">w = 48,  h = 36<BR ALIGN="LEFT"/>objects = 46 объектов<BR ALIGN="LEFT"/>tileset = placeholder_tileset.png<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+bs [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><U><B>battleScene : BattleScene</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">phase = «choose»<BR ALIGN="LEFT"/>lead_pending = False<BR ALIGN="LEFT"/>msg = «Что делать, Щенок?»<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+battle [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><U><B>battle : Battle</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">wild = True<BR ALIGN="LEFT"/>can_run = True<BR ALIGN="LEFT"/>turn = 3<BR ALIGN="LEFT"/>over = False<BR ALIGN="LEFT"/>result = None<BR ALIGN="LEFT"/>awaiting_switch = False<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ps [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><U><B>playerSide : Side</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">name = «player»<BR ALIGN="LEFT"/>active = 1<BR ALIGN="LEFT"/>stages = {atk: 0, def: 0, ...}<BR ALIGN="LEFT"/>confused = 0<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+es [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><U><B>enemySide : Side</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">name = «enemy»<BR ALIGN="LEFT"/>active = 0<BR ALIGN="LEFT"/>stages = {atk: 0, def: 0, ...}<BR ALIGN="LEFT"/>confused = 0<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+rat [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF3D6"><TR><TD ALIGN="CENTER"><U><B>rat : Creature</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">species_id = «krysa»<BR ALIGN="LEFT"/>level = 10<BR ALIGN="LEFT"/>hp = 31 / 31<BR ALIGN="LEFT"/>nature = «hardy»<BR ALIGN="LEFT"/>iv = 15 (все)<BR ALIGN="LEFT"/>ev = 0 (все)<BR ALIGN="LEFT"/>moves = [gnaw, squeak, quick_gnaw]<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+dog [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF3D6"><TR><TD ALIGN="CENTER"><U><B>dog : Creature</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">species_id = «shchenok»<BR ALIGN="LEFT"/>level = 12<BR ALIGN="LEFT"/>hp = 32 / 36<BR ALIGN="LEFT"/>nature = «jolly»<BR ALIGN="LEFT"/>iv = {hp: 25, atk: 28, def: 12, spa: 9, spd: 14, spe: 30}<BR ALIGN="LEFT"/>ev = {spe: 1}<BR ALIGN="LEFT"/>moves = [bark, snarl, bite, howl]<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+foe [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF3D6"><TR><TD ALIGN="CENTER"><U><B>foe : Creature</B></U></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">species_id = «khomechennok»<BR ALIGN="LEFT"/>level = 5<BR ALIGN="LEFT"/>hp = 13 / 20<BR ALIGN="LEFT"/>nature = «calm»<BR ALIGN="LEFT"/>iv = {hp: 10, atk: 20, def: 5, spa: 15, spd: 3, spe: 27}<BR ALIGN="LEFT"/>moves = [gnaw, squeak]<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+app -> world [arrowhead=vee, label="stack[0]"];
+app -> bs [arrowhead=vee, label="stack[1]"];
+app -> state [arrowhead=vee, label="state"];
+app -> data [arrowhead=vee, label="data"];
+app -> events [arrowhead=vee, label="events"];
+world -> map [arrowhead=vee, label="map"];
+bs -> battle [arrowhead=vee, label="b"];
+battle -> ps [arrowhead=vee, label="player"];
+battle -> es [arrowhead=vee, label="enemy"];
+battle -> data [arrowhead=vee, label="data", style=dashed];
+state -> rat [arrowhead=vee, label="party[0]"];
+state -> dog [arrowhead=vee, label="party[1]"];
+ps -> rat [arrowhead=vee, label="party[0]"];
+ps -> dog [arrowhead=vee, label="party[1]  (active)"];
+es -> foe [arrowhead=vee, label="party[0]  (active)"];
+}

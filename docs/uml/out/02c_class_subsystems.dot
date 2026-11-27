@@ -1,0 +1,40 @@
+digraph classes_sub {
+rankdir=LR; nodesep=0.3; ranksep=1.1; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+subgraph cluster_sys { label="Пакет game.systems и game.battle.stats (логика без pygame)"; labelloc=b; style="rounded"; color="#777777"; fontsize=12; margin=14;
+Ev [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>evolution</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+level_evolution(c)<BR ALIGN="LEFT"/>+pending_level_evolution(c)<BR ALIGN="LEFT"/>+item_evolution(c, item)<BR ALIGN="LEFT"/>+trade_evolution(c, species)<BR ALIGN="LEFT"/>+evolve(data, c, into)<BR ALIGN="LEFT"/>+apply(data, state, c, into)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Fu [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>fusion</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+available(data, state)<BR ALIGN="LEFT"/>+craft(data, state, id)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Tr [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>trade</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+options_for(data, species)<BR ALIGN="LEFT"/>+tradable(data, state)<BR ALIGN="LEFT"/>+execute(data, state, give, ...)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Pc [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>pc</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+get(state, loc)<BR ALIGN="LEFT"/>+move(state, src, dst)<BR ALIGN="LEFT"/>+deposit() / withdraw()<BR ALIGN="LEFT"/>+release(state, loc)<BR ALIGN="LEFT"/>+sort_box(data, state, mode)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Lg [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>legendary</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+feed() / fill()<BR ALIGN="LEFT"/>+step_awake(data, state)<BR ALIGN="LEFT"/>+rest(data, state)<BR ALIGN="LEFT"/>+use_ritual_item()<BR ALIGN="LEFT"/>+finish_encounter()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Sv [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>save</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+save(state, slot)<BR ALIGN="LEFT"/>+load(data, slot)<BR ALIGN="LEFT"/>+list_slots() / latest_slot()<BR ALIGN="LEFT"/>+autosave(state)<BR ALIGN="LEFT"/>+check_compat(raw, data)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Lv [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>leveling</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+apply_exp(data, c, amount)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Mv [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>moveset</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+swap_moves(c, i, j)<BR ALIGN="LEFT"/>+learn_move(data, c, id, slot)<BR ALIGN="LEFT"/>+describe_move(data, id)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+St [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>stats</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+calc_hp() / calc_other()<BR ALIGN="LEFT"/>+NATURES (25)<BR ALIGN="LEFT"/>+roll_ivs() / roll_nature()<BR ALIGN="LEFT"/>+ev_yield(species)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+An [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F3EAFB"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«utility»</FONT><BR/><B>evolution_anim</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+Timeline<BR ALIGN="LEFT"/>+Particles<BR ALIGN="LEFT"/>+flicker_show_new()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+Bt [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>Battle</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">…<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+submit(action)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Cr [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>Creature</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">…<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+gain_ev()<BR ALIGN="LEFT"/>+level_up()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Fl [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«module scenes»</FONT><BR/><B>flow</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+start_wild()<BR ALIGN="LEFT"/>+start_trainer()<BR ALIGN="LEFT"/>+after_battle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Ws [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>WorldScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">…<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+update()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Ex [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><FONT POINT-SIZE="9">«module scenes»</FONT><BR/><B>exit_flow</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ask_exit()<BR ALIGN="LEFT"/>+request_quit()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Eb [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>EventBus</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">…<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+emit()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Bt -> Lv [style=dashed, arrowhead=vee];
+Bt -> St [style=dashed, arrowhead=vee];
+Lv -> Cr [style=dashed, arrowhead=vee];
+Cr -> St [style=dashed, arrowhead=vee];
+Fl -> Bt [style=dashed, arrowhead=vee, label="создаёт"];
+Fl -> Ev [style=dashed, arrowhead=vee, label="эволюции после боя"];
+Fl -> Mv [style=dashed, arrowhead=vee, label="очередь приёмов"];
+Ws -> Lg [style=dashed, arrowhead=vee, label="шаги, ритуалы"];
+Ws -> Fl [style=dashed, arrowhead=vee];
+Ws -> Sv [style=dashed, arrowhead=vee, label="автосохранение"];
+Ex -> Sv [style=dashed, arrowhead=vee];
+Tr -> Ev [style=dashed, arrowhead=vee];
+Note [shape=note, style=filled, fillcolor="#FFFFC8", fontsize=10, label="Модули evolution, fusion, trade, pc,\nmoveset, legendary не хранят состояние:\nони получают Creature и PlayerState\nаргументами и изменяют их."];
+Note -> Ev [style=dotted, arrowhead=none];
+An -> Eb [style=dashed, arrowhead=vee, label="события звука"];
+}

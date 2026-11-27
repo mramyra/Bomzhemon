@@ -272,15 +272,15 @@
    "y": 3
   }
  },
- "seed": 2144346808,
- "play_seconds": 533.4270000000503,
+ "seed": 341003526,
+ "play_seconds": 2027.4400000041153,
  "meta": {
-  "saved_at": 1795775792.081319,
-  "play_seconds": 533,
-  "badges": 0,
-  "dex": 5,
-  "money": 0,
-  "location": "Свалка",
+  "saved_at": 1793006255.6657667,
+  "play_seconds": 2027,
+  "badges": 2,
+  "dex": 48,
+  "money": 2130,
+  "location": "Вокзал",
   "party": [
    {
     "species": "kotenok",

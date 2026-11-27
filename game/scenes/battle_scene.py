@@ -299,16 +299,14 @@ class BattleScene(Scene):
             self.phase, self.msg = "choose", f"Что делать, {self.b.player.mon.name}?"
             self.main.i = 0
 
-<<<<<<< HEAD
     def _on_catch_success(self):
         if self.disp.get("enemy"):
             self.disp["enemy"]["gone"] = True
-=======
+
     def _lead_chosen(self, index):
         self.queue = self.b.start_player(index)
         self.phase = "play"
         self._next()
->>>>>>> 775e95b (intro credits legendary and one more maybe)
 
     def _submit(self, action):
         self.queue = self.b.submit(action)

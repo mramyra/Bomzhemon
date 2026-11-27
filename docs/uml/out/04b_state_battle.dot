@@ -1,0 +1,38 @@
+digraph state_battle {
+rankdir=TB; nodesep=0.55; ranksep=0.75; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+i [shape=circle, style=filled, fillcolor=black, width=0.22, fixedsize=true, label=""];
+f [shape=doublecircle, style=filled, fillcolor=black, width=0.2, fixedsize=true, label=""];
+Play [shape=box, style="rounded,filled", fillcolor="#E8F4FF", margin="0.18,0.1", label="Проигрывание событий\n(сообщения, анимация HP,\nвыход бойцов)"];
+Lead [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор первого бойца\n(LeadSelectScene)"];
+Choose [shape=box, style="rounded,filled", fillcolor="#E9F7E9", margin="0.18,0.1", label="Главное меню боя\nБой / Сумка / Команда / Бежать"];
+Moves [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор приёма"];
+Bag [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор предмета"];
+Target [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор цели предмета"];
+Party [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор замены"];
+Forced [shape=box, style="rounded,filled", fillcolor="#FDE8E8", margin="0.18,0.1", label="Принудительная замена\n(боец вырублен)"];
+End [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Бой окончен\n(win / lose / run / caught)"];
+i -> Play [label="start_enemy()\nпоказан враг"];
+Play -> Lead [label="события кончились\n[живых бойцов > 1]"];
+Lead -> Play [label="бойца выбрали / X\nstart_player(lead)"];
+Play -> Choose [label="события кончились\n[бой идёт]"];
+Choose -> Moves [label="«Бой»"];
+Moves -> Choose [label="X"];
+Moves -> Play [label="приём выбран\nsubmit(move)"];
+Choose -> Bag [label="«Сумка»"];
+Bag -> Choose [label="X"];
+Bag -> Play [label="коробка брошена\nsubmit(item)"];
+Bag -> Target [label="лечилка"];
+Target -> Play [label="цель выбрана\nsubmit(item, цель)"];
+Choose -> Party [label="«Команда»"];
+Party -> Choose [label="X"];
+Party -> Play [label="боец выбран\nsubmit(switch)"];
+Choose -> Play [label="«Бежать»\nsubmit(run)"];
+Play -> Forced [label="события кончились\n[боец вырублен, есть живые]"];
+Forced -> Play [label="замена выбрана\nsubmit(switch)"];
+Play -> End [label="события кончились\n[over = True]"];
+End -> f [label="on_done(result)"];
+}

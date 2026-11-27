@@ -1,0 +1,2820 @@
+{
+ "version": 2,
+ "party": [
+  {
+   "species": "volchara",
+   "level": 100,
+   "exp": 1005908,
+   "hp": 255,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 9,
+    "atk": 26,
+    "def": 5,
+    "spa": 13,
+    "spd": 4,
+    "spe": 14
+   },
+   "ev": {
+    "hp": 33,
+    "atk": 3,
+    "def": 0,
+    "spa": 1,
+    "spd": 0,
+    "spe": 8
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "chase",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "siamsobek",
+   "level": 5,
+   "exp": 203,
+   "hp": 22,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 14,
+    "def": 24,
+    "spa": 6,
+    "spd": 28,
+    "spe": 26
+   },
+   "ev": {
+    "hp": 1,
+    "atk": 0,
+    "def": 0,
+    "spa": 1,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "goluvin",
+   "level": 6,
+   "exp": 241,
+   "hp": 25,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 26,
+    "atk": 1,
+    "def": 10,
+    "spa": 15,
+    "spd": 28,
+    "spe": 29
+   },
+   "ev": {
+    "hp": 2,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "yaitso",
+   "level": 3,
+   "exp": 27,
+   "hp": 16,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 18,
+    "def": 5,
+    "spa": 31,
+    "spd": 10,
+    "spe": 20
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "tarakan",
+   "level": 4,
+   "exp": 64,
+   "hp": 20,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 29,
+    "def": 8,
+    "spa": 16,
+    "spd": 11,
+    "spe": 6
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "gniekrys",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 18,
+    "atk": 31,
+    "def": 31,
+    "spa": 15,
+    "spd": 21,
+    "spe": 7
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "squeak",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "quick_gnaw",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  }
+ ],
+ "storage": [
+  {
+   "species": "khomechennok",
+   "level": 10,
+   "exp": 1000,
+   "hp": 30,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 9,
+    "atk": 23,
+    "def": 23,
+    "spa": 17,
+    "spd": 18,
+    "spe": 25
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "gentle",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "squeak",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "quick_gnaw",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "khomyak",
+   "level": 10,
+   "exp": 1000,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 24,
+    "def": 30,
+    "spa": 10,
+    "spd": 4,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "play_dead",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "rat_scuffle",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "squeak",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "khomemertv",
+   "level": 10,
+   "exp": 1000,
+   "hp": 37,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 30,
+    "atk": 21,
+    "def": 9,
+    "spa": 1,
+    "spd": 8,
+    "spe": 16
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "whisper",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "grave_chill",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "delirium",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "nap",
+     "pp": 15,
+     "max_pp": 15
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "shchenok",
+   "level": 10,
+   "exp": 1000,
+   "hp": 32,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 26,
+    "atk": 23,
+    "def": 26,
+    "spa": 16,
+    "spd": 11,
+    "spe": 27
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "bold",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "pes",
+   "level": 10,
+   "exp": 1000,
+   "hp": 37,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 25,
+    "atk": 24,
+    "def": 14,
+    "spa": 0,
+    "spd": 23,
+    "spe": 4
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "modest",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "volchara",
+   "level": 10,
+   "exp": 1000,
+   "hp": 35,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 26,
+    "atk": 27,
+    "def": 8,
+    "spa": 27,
+    "spd": 10,
+    "spe": 11
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hasty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "chase",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kotenok",
+   "level": 10,
+   "exp": 1000,
+   "hp": 28,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 11,
+    "atk": 1,
+    "def": 5,
+    "spa": 8,
+    "spd": 23,
+    "spe": 31
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "brave",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "scratch",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "hiss",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kot",
+   "level": 10,
+   "exp": 1000,
+   "hp": 33,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 30,
+    "atk": 23,
+    "def": 28,
+    "spa": 3,
+    "spd": 13,
+    "spe": 10
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "naive",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "hiss",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "night_yowl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "scratch",
+     "pp": 35,
+     "max_pp": 35
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "beshekot",
+   "level": 10,
+   "exp": 1000,
+   "hp": 38,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 25,
+    "atk": 5,
+    "def": 18,
+    "spa": 27,
+    "spd": 3,
+    "spe": 24
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "naughty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "hiss",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "night_yowl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "scratch",
+     "pp": 35,
+     "max_pp": 35
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "yaitso",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 19,
+    "atk": 25,
+    "def": 14,
+    "spa": 11,
+    "spd": 14,
+    "spe": 30
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "docile",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "ptenets",
+   "level": 10,
+   "exp": 1000,
+   "hp": 33,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 11,
+    "atk": 25,
+    "def": 26,
+    "spa": 11,
+    "spd": 25,
+    "spe": 4
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "jolly",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "golub",
+   "level": 10,
+   "exp": 1000,
+   "hp": 41,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 21,
+    "atk": 9,
+    "def": 17,
+    "spa": 19,
+    "spd": 29,
+    "spe": 30
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "naughty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "squawk",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "goluvin",
+   "level": 10,
+   "exp": 1000,
+   "hp": 35,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 15,
+    "atk": 5,
+    "def": 5,
+    "spa": 10,
+    "spd": 21,
+    "spe": 30
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "naughty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "strannoe_yaitso",
+   "level": 10,
+   "exp": 1000,
+   "hp": 29,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 3,
+    "atk": 19,
+    "def": 8,
+    "spa": 10,
+    "spd": 7,
+    "spe": 17
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "gentle",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "pleshinets",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 24,
+    "atk": 13,
+    "def": 29,
+    "spa": 1,
+    "spd": 14,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "popugaeshche",
+   "level": 10,
+   "exp": 1000,
+   "hp": 36,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 20,
+    "atk": 7,
+    "def": 30,
+    "spa": 31,
+    "spd": 15,
+    "spe": 6
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "quirky",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "squawk",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "lisenok",
+   "level": 10,
+   "exp": 1000,
+   "hp": 30,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 18,
+    "def": 23,
+    "spa": 15,
+    "spd": 31,
+    "spe": 5
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "bold",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "lisitsa",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 1,
+    "def": 3,
+    "spa": 27,
+    "spd": 21,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "bashful",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "chase",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "enot",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 21,
+    "atk": 2,
+    "def": 29,
+    "spa": 24,
+    "spd": 9,
+    "spe": 24
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "impish",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "scratch",
+     "pp": 35,
+     "max_pp": 35
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "rytsenot",
+   "level": 10,
+   "exp": 1000,
+   "hp": 41,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 18,
+    "atk": 11,
+    "def": 12,
+    "spa": 13,
+    "spd": 26,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "careful",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "knight_charge",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "tarakan",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 14,
+    "atk": 22,
+    "def": 26,
+    "spa": 24,
+    "spd": 16,
+    "spe": 8
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "jolly",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "tararoy",
+   "level": 10,
+   "exp": 1000,
+   "hp": 35,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 10,
+    "def": 20,
+    "spa": 6,
+    "spd": 9,
+    "spe": 22
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "careful",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "swarm",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "gusenitsa",
+   "level": 10,
+   "exp": 1000,
+   "hp": 35,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 27,
+    "atk": 6,
+    "def": 11,
+    "spa": 7,
+    "spd": 13,
+    "spe": 8
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "cocoon",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kokonishche",
+   "level": 10,
+   "exp": 1000,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 22,
+    "atk": 25,
+    "def": 30,
+    "spa": 25,
+    "spd": 21,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "impish",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "cocoon",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "scale_dust",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "babakach",
+   "level": 10,
+   "exp": 1000,
+   "hp": 39,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 2,
+    "atk": 15,
+    "def": 7,
+    "spa": 8,
+    "spd": 12,
+    "spe": 18
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "serious",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "stinger",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "scandal",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "mol",
+   "level": 10,
+   "exp": 1000,
+   "hp": 33,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 6,
+    "atk": 6,
+    "def": 25,
+    "spa": 9,
+    "spd": 31,
+    "spe": 6
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "jolly",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "scale_dust",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "nedopchel",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 22,
+    "def": 11,
+    "spa": 19,
+    "spd": 13,
+    "spe": 6
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "modest",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "pchel",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 12,
+    "atk": 10,
+    "def": 5,
+    "spa": 7,
+    "spd": 11,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "docile",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "swarm",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "boevoypchel",
+   "level": 10,
+   "exp": 1000,
+   "hp": 39,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 2,
+    "atk": 2,
+    "def": 0,
+    "spa": 25,
+    "spd": 20,
+    "spe": 11
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "adamant",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "stinger",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "swarm",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "cologne",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "korolevchel",
+   "level": 10,
+   "exp": 1000,
+   "hp": 33,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 8,
+    "atk": 1,
+    "def": 17,
+    "spa": 8,
+    "spd": 26,
+    "spe": 19
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "timid",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "swarm",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "scale_dust",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "pleshipes",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 21,
+    "atk": 0,
+    "def": 0,
+    "spa": 15,
+    "spd": 11,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "siamsobek",
+   "level": 10,
+   "exp": 1000,
+   "hp": 32,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 18,
+    "atk": 9,
+    "def": 17,
+    "spa": 23,
+    "spd": 14,
+    "spe": 25
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "calm",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "night_yowl",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "cheremshkot",
+   "level": 10,
+   "exp": 1000,
+   "hp": 29,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 3,
+    "atk": 23,
+    "def": 15,
+    "spa": 29,
+    "spd": 0,
+    "spe": 18
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "scratch",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "hiss",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kotopes",
+   "level": 10,
+   "exp": 1000,
+   "hp": 39,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 14,
+    "def": 7,
+    "spa": 22,
+    "spd": 2,
+    "spe": 0
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hasty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "pounce",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "golubiny_korol",
+   "level": 10,
+   "exp": 1000,
+   "hp": 45,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 20,
+    "atk": 17,
+    "def": 31,
+    "spa": 31,
+    "spd": 2,
+    "spe": 31
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "careful",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "squawk",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "scandal",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "balcony",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "bingus",
+   "level": 10,
+   "exp": 1000,
+   "hp": 37,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 15,
+    "atk": 31,
+    "def": 30,
+    "spa": 31,
+    "spd": 30,
+    "spe": 31
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "pounce",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "night_yowl",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "hiss",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "belochka",
+   "level": 10,
+   "exp": 1000,
+   "hp": 39,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 20,
+    "atk": 31,
+    "def": 31,
+    "spa": 28,
+    "spd": 31,
+    "spe": 12
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "quirky",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "hallucination",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "delirium",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "quick_gnaw",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "whisper",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "dikiy",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 20,
+    "atk": 30,
+    "def": 7,
+    "spa": 23,
+    "spd": 18,
+    "spe": 24
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lonely",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "cuff",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "balcony",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "slipper",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "scandal",
+     "pp": 10,
+     "max_pp": 10
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "spidkrys",
+   "level": 10,
+   "exp": 1000,
+   "hp": 33,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 27,
+    "atk": 10,
+    "def": 0,
+    "spa": 27,
+    "spd": 2,
+    "spe": 8
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "brave",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "quick_gnaw",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "adrenaline",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "rat_scuffle",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "rytsekrys",
+   "level": 10,
+   "exp": 1000,
+   "hp": 42,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 28,
+    "def": 14,
+    "spa": 22,
+    "spd": 19,
+    "spe": 9
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "knight_charge",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "rat_scuffle",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "squeak",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "krysiny_korol",
+   "level": 10,
+   "exp": 1000,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 20,
+    "atk": 9,
+    "def": 26,
+    "spa": 31,
+    "spd": 11,
+    "spe": 26
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "rat_scuffle",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "expired",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "squeak",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "play_dead",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "krysolet",
+   "level": 10,
+   "exp": 1000,
+   "hp": 31,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 2,
+    "atk": 30,
+    "def": 27,
+    "spa": 5,
+    "spd": 26,
+    "spe": 19
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lonely",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "quick_gnaw",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "gniekrys",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 23,
+    "atk": 0,
+    "def": 10,
+    "spa": 30,
+    "spd": 22,
+    "spe": 25
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "bashful",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "rot_bite",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "shawarma",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "gnaw",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "cologne",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "cherepashonok",
+   "level": 10,
+   "exp": 1000,
+   "hp": 34,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 17,
+    "atk": 4,
+    "def": 27,
+    "spa": 11,
+    "spd": 16,
+    "spe": 20
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "serious",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "drool",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "shell",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "shell_bash",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "cherepaha",
+   "level": 10,
+   "exp": 1000,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 23,
+    "atk": 4,
+    "def": 23,
+    "spa": 2,
+    "spd": 14,
+    "spe": 11
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "relaxed",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "shell_bash",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "shell",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "drool",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "cologne",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "mutapaha",
+   "level": 10,
+   "exp": 1000,
+   "hp": 35,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 27,
+    "atk": 25,
+    "def": 16,
+    "spa": 1,
+    "spd": 30,
+    "spe": 31
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "jolly",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "shawarma",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "cologne",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "shell",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "shell_bash",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "cherepashki_nindzya",
+   "level": 10,
+   "exp": 1000,
+   "hp": 32,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 7,
+    "atk": 4,
+    "def": 5,
+    "spa": 0,
+    "spd": 2,
+    "spe": 1
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "bold",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "nunchaku",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "ninja_strike",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "smoke_bomb",
+     "pp": 15,
+     "max_pp": 15
+    },
+    {
+     "id": "pizza_break",
+     "pp": 5,
+     "max_pp": 5
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kotopes",
+   "level": 11,
+   "exp": 1374,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 12,
+    "atk": 13,
+    "def": 29,
+    "spa": 10,
+    "spd": 6,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 18,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 4
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  }
+ ],
+ "bag": {
+  "box": 11,
+  "palto": 1,
+  "ooze": 1,
+  "pizza_slice": 1,
+  "bread_crust": 5,
+  "milk": 2,
+  "maggots": 2,
+  "instant_noodles": 2,
+  "bait": 1,
+  "tin_can": 1
+ },
+ "money": 2130,
+ "badges": [
+  "badge_dump",
+  "badge_vokzal"
+ ],
+ "seen": [
+  "babakach",
+  "belochka",
+  "beshekot",
+  "bingus",
+  "boevoypchel",
+  "cheremshkot",
+  "cherepaha",
+  "cherepashki_nindzya",
+  "cherepashonok",
+  "dikiy",
+  "enot",
+  "gniekrys",
+  "golub",
+  "golubiny_korol",
+  "goluvin",
+  "gusenitsa",
+  "khomechennok",
+  "khomemertv",
+  "khomyak",
+  "kokonishche",
+  "korolevchel",
+  "kot",
+  "kotenok",
+  "kotopes",
+  "krysa",
+  "krysiny_korol",
+  "krysolet",
+  "lisenok",
+  "lisitsa",
+  "mol",
+  "mutapaha",
+  "nedopchel",
+  "pchel",
+  "pes",
+  "pleshinets",
+  "pleshipes",
+  "popugaeshche",
+  "ptenets",
+  "rytsekrys",
+  "rytsenot",
+  "shchenok",
+  "siamsobek",
+  "spidkrys",
+  "strannoe_yaitso",
+  "tarakan",
+  "tararoy",
+  "volchara",
+  "yaitso"
+ ],
+ "caught": [
+  "babakach",
+  "belochka",
+  "beshekot",
+  "bingus",
+  "boevoypchel",
+  "cheremshkot",
+  "cherepaha",
+  "cherepashki_nindzya",
+  "cherepashonok",
+  "dikiy",
+  "enot",
+  "gniekrys",
+  "golub",
+  "golubiny_korol",
+  "goluvin",
+  "gusenitsa",
+  "khomechennok",
+  "khomemertv",
+  "khomyak",
+  "kokonishche",
+  "korolevchel",
+  "kot",
+  "kotenok",
+  "kotopes",
+  "krysa",
+  "krysiny_korol",
+  "krysolet",
+  "lisenok",
+  "lisitsa",
+  "mol",
+  "mutapaha",
+  "nedopchel",
+  "pchel",
+  "pes",
+  "pleshinets",
+  "pleshipes",
+  "popugaeshche",
+  "ptenets",
+  "rytsekrys",
+  "rytsenot",
+  "shchenok",
+  "siamsobek",
+  "spidkrys",
+  "strannoe_yaitso",
+  "tarakan",
+  "tararoy",
+  "volchara",
+  "yaitso"
+ ],
+ "defeated": [
+  "granny_zina",
+  "kassirsha_lyuda",
+  "leader_dump",
+  "leader_vokzal",
+  "porter_vasya",
+  "tramp_petya"
+ ],
+ "pos": {
+  "map": "vokzal",
+  "x": 6,
+  "y": 18
+ },
+ "flags": {
+  "picked": {
+   "dump": [
+    39,
+    33,
+    36,
+    30,
+    28,
+    23,
+    18,
+    17,
+    37,
+    21,
+    25,
+    40,
+    29,
+    34,
+    41,
+    32,
+    38
+   ],
+   "vokzal": [
+    22,
+    17,
+    29
+   ]
+  },
+  "opened": {
+   "dump": [
+    8,
+    14,
+    13,
+    15,
+    12,
+    11,
+    10,
+    9
+   ],
+   "vokzal": []
+  },
+  "checkpoint": {
+   "map": "vokzal",
+   "x": 6,
+   "y": 18
+  }
+ },
+ "seed": 341003526,
+ "play_seconds": 2039.7100000041605,
+ "meta": {
+  "saved_at": 1793006267.9356985,
+  "play_seconds": 2039,
+  "badges": 2,
+  "dex": 48,
+  "money": 2130,
+  "location": "Вокзал",
+  "party": [
+   {
+    "species": "volchara",
+    "name": "Волчара",
+    "level": 100
+   },
+   {
+    "species": "siamsobek",
+    "name": "Сиамсобек",
+    "level": 5
+   },
+   {
+    "species": "goluvin",
+    "name": "Голувин",
+    "level": 6
+   },
+   {
+    "species": "yaitso",
+    "name": "Яйцо",
+    "level": 3
+   },
+   {
+    "species": "tarakan",
+    "name": "Таракан",
+    "level": 4
+   },
+   {
+    "species": "gniekrys",
+    "name": "Гниекрыс",
+    "level": 10
+   }
+  ]
+ }
+}

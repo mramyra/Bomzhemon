@@ -1,0 +1,47 @@
+digraph state_app {
+rankdir=TB; nodesep=0.5; ranksep=0.7; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+i [shape=circle, style=filled, fillcolor=black, width=0.22, fixedsize=true, label=""];
+f [shape=doublecircle, style=filled, fillcolor=black, width=0.2, fixedsize=true, label=""];
+Title [shape=box, style="rounded,filled", fillcolor="#E8F4FF", margin="0.18,0.1", label="Главное меню\n(TitleScene)"];
+Starter [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор стартового бойца\n(StarterScene)"];
+World [shape=box, style="rounded,filled", fillcolor="#E9F7E9", margin="0.18,0.1", label="Прогулка по карте\n(WorldScene)"];
+Pause [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Меню паузы\n(PauseScene)"];
+Screens [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Экраны меню\nКоманда, Сумка, Бомждекс,\nКрафт, Сохранение, Настройки"];
+Battle [shape=box, style="rounded,filled", fillcolor="#FDE8E8", margin="0.18,0.1", label="Бой\n(BattleScene)"];
+Evo [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Эволюция\n(EvolutionScene)"];
+Learn [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Выбор приёма\n(LearnMoveScene)"];
+Trans [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Переход между локациями\n(TransitionScene)"];
+Inter [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Взаимодействие\nПК, Меняла, кормёжка, блюдца"];
+Hub [shape=box, style="rounded,filled", fillcolor="#EFEFEF", margin="0.18,0.1", label="Отладочный хаб\n(HubScene)"];
+Exit [shape=box, style="rounded,filled", fillcolor="#FFFBE6", margin="0.18,0.1", label="Подтверждение выхода\n(ChoiceScene)"];
+i -> Title [label="запуск игры"];
+Title -> Starter [label="«Новая игра»"];
+Starter -> World [label="выбран боец"];
+Title -> World [label="«Продолжить» / «Загрузить»\n[сохранение прочитано]"];
+Title -> Hub [label="«Отладочный хаб»"];
+Hub -> Title [label="«В главное меню»"];
+Title -> f [label="«Выход»"];
+World -> Pause [label="X / Esc"];
+Pause -> World [label="«Закрыть» / X"];
+Pause -> Screens [label="выбран пункт меню"];
+Screens -> Pause [label="назад / сохранено"];
+Pause -> Exit [label="«В главное меню» /\n«Выйти из игры»"];
+World -> Exit [label="закрытие окна"];
+Exit -> Title [label="[в меню] сохранить / не сохранять"];
+Exit -> f [label="[из игры] сохранить / не сохранять"];
+Exit -> World [label="«Отмена»"];
+World -> Battle [label="шаг по тайлу встреч [шанс 12%]\nили разговор с тренером,\nлегендарным"];
+Battle -> World [label="победа, поимка, побег;\nпоражение: возврат к бочке"];
+Battle -> Evo [label="победа [есть эволюция\nпо уровню]"];
+Evo -> Learn [label="[есть приём в очереди]"];
+Evo -> World [label="завершена или отменена"];
+Learn -> World [label="приём выбран / отказ"];
+World -> Trans [label="встал на выход\n[значок есть]"];
+Trans -> World [label="карта загружена"];
+World -> Inter [label="Z у объекта"];
+Inter -> World [label="закрыто"];
+}

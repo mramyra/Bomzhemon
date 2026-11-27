@@ -1,0 +1,34 @@
+sequenceDiagram
+    autonumber
+    actor P as Игрок
+    participant PS as PauseScene
+    participant SL as SlotScene
+    participant CH as ChoiceScene
+    participant W as WorldScene
+    participant SV as save
+    participant FS as Файловая система
+    participant T as TitleScene
+    P->>PS: X, пункт «Сохранить»
+    PS->>SL: push(SlotScene, mode=save)
+    SL->>SV: list_slots(data)
+    SV->>FS: прочитать slot*.json
+    FS-->>SV: метаданные
+    SV-->>SL: слоты (дата, команда, локация)
+    SL-->>P: список слотов
+    P->>SL: выбрать слот, Z
+    opt слот занят
+        SL->>CH: «Перезаписать?»
+        CH-->>SL: выбор игрока
+    end
+    SL->>W: sync_pos()
+    SL->>SV: save(state, слот)
+    SV->>FS: записать временный .tmp
+    SV->>FS: копия старого файла в .bak
+    SV->>FS: заменить .json (os.replace)
+    FS-->>SV: готово
+    SV-->>SL: state.slot = слот
+    SL-->>P: сообщение «Сохранено»
+    P->>PS: пункт «В главное меню»
+    PS->>T: go_title(app)
+    T->>SV: list_slots(), latest_slot()
+    T-->>P: меню с пунктом «Продолжить»

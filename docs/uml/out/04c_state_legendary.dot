@@ -1,0 +1,22 @@
+digraph state_legendary {
+rankdir=LR; nodesep=0.6; ranksep=1.3; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+i [shape=circle, style=filled, fillcolor=black, width=0.22, fixedsize=true, label=""];
+f [shape=doublecircle, style=filled, fillcolor=black, width=0.2, fixedsize=true, label=""];
+idle [shape=box, style="rounded,filled", fillcolor="#E8F4FF", margin="0.18,0.1", label="idle\nритуал не завершён"];
+summoned [shape=box, style="rounded,filled", fillcolor="#FFF3D6", margin="0.18,0.1", label="summoned\nпоявилось, ждёт боя"];
+caught [shape=box, style="rounded,filled", fillcolor="#E9F7E9", margin="0.18,0.1", label="caught\nпоймано навсегда"];
+gone [shape=box, style="rounded,filled", fillcolor="#FDE8E8", margin="0.18,0.1", label="gone\nушло до следующего значка"];
+i -> idle [label="новая игра"];
+idle -> idle [label="скормили корку / налили молоко\n/ сделали шаг без отдыха"];
+idle -> summoned [label="ритуал выполнен\n[10 корок / 3 блюдца / 500 шагов]"];
+summoned -> caught [label="бой: «поймано»"];
+summoned -> gone [label="бой: победа без поимки или побег\n/ retry_badges = значков + 1"];
+summoned -> summoned [label="поражение [кормёжка, блюдца]"];
+summoned -> idle [label="поражение [бессонница]\n/ счётчик шагов сброшен"];
+gone -> idle [label="получен следующий значок\n/ прогресс сброшен"];
+caught -> f [label=""];
+}

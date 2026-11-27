@@ -1,0 +1,38 @@
+from uml_common import HEAD, dot_render, obj_box
+
+
+def build():
+    """Снимок работающей игры: дикий бой на Свалке, ход 3 (значения посчитаны кодом игры)."""
+    s = ["digraph objects {", "rankdir=LR; nodesep=0.35; ranksep=1.1; splines=true;", HEAD]
+    n = lambda nid, title, attrs, fill="#E8F4FF": s.append(f"{nid} [shape=plain, label={obj_box(title, attrs, fill)}];")
+    n("app", "app : App", ["fullscreen = False", "integer_scale = True", "held = {}", "stack = [world, battleScene]"])
+    n("events", "events : EventBus", ["_handlers = {«evolution_start»: [...]}"])
+    n("data", "data : GameData", ["species = 48 видов", "moves = 51 приём", "districts = {dump, vokzal}", "flat_stats = False"])
+    n("state", "state : PlayerState", ["money = 120", "badges = []", "bag = {box: 5, bread_crust: 2}", "pos = {map: «dump», x: 14, y: 9}", "slot = 2", "storage = []"], "#FFF8DC")
+    n("world", "world : WorldScene", ["district = «dump»", "x = 14,  y = 9", "face = «down»", "banner = 0.0"])
+    n("map", "dump : MapData", ["w = 48,  h = 36", "objects = 46 объектов", "tileset = placeholder_tileset.png"], "#E9F7E9")
+    n("bs", "battleScene : BattleScene", ["phase = «choose»", "lead_pending = False", "msg = «Что делать, Щенок?»"])
+    n("battle", "battle : Battle", ["wild = True", "can_run = True", "turn = 3", "over = False", "result = None", "awaiting_switch = False"], "#FFF8DC")
+    n("ps", "playerSide : Side", ["name = «player»", "active = 1", "stages = {atk: 0, def: 0, ...}", "confused = 0"], "#FFF8DC")
+    n("es", "enemySide : Side", ["name = «enemy»", "active = 0", "stages = {atk: 0, def: 0, ...}", "confused = 0"], "#FFF8DC")
+    n("rat", "rat : Creature", ["species_id = «krysa»", "level = 10", "hp = 31 / 31", "nature = «hardy»", "iv = 15 (все)", "ev = 0 (все)", "moves = [gnaw, squeak, quick_gnaw]"], "#FFF3D6")
+    n("dog", "dog : Creature", ["species_id = «shchenok»", "level = 12", "hp = 32 / 36", "nature = «jolly»", "iv = {hp: 25, atk: 28, def: 12, spa: 9, spd: 14, spe: 30}", "ev = {spe: 1}", "moves = [bark, snarl, bite, howl]"], "#FFF3D6")
+    n("foe", "foe : Creature", ["species_id = «khomechennok»", "level = 5", "hp = 13 / 20", "nature = «calm»", "iv = {hp: 10, atk: 20, def: 5, spa: 15, spd: 3, spe: 27}", "moves = [gnaw, squeak]"], "#FFF3D6")
+    l = lambda a, b, lab, style="": s.append(f'{a} -> {b} [arrowhead=vee, label="{lab}"{", " + style if style else ""}];')
+    l("app", "world", "stack[0]")
+    l("app", "bs", "stack[1]")
+    l("app", "state", "state")
+    l("app", "data", "data")
+    l("app", "events", "events")
+    l("world", "map", "map")
+    l("bs", "battle", "b")
+    l("battle", "ps", "player")
+    l("battle", "es", "enemy")
+    l("battle", "data", "data", "style=dashed")
+    l("state", "rat", "party[0]")
+    l("state", "dog", "party[1]")
+    l("ps", "rat", "party[0]")
+    l("ps", "dog", "party[1]  (active)")
+    l("es", "foe", "party[0]  (active)")
+    s.append("}")
+    dot_render("03_object", "\n".join(s))

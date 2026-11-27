@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor P as Игрок
+    participant BS as BattleScene
+    participant B as Battle
+    participant AI as ai_pick
+    participant LV as leveling
+    participant F as flow
+    participant EV as EvolutionScene
+    P->>BS: Z на «Бой», выбор приёма
+    BS->>B: submit(move, слот)
+    B->>AI: ai_pick(enemy)
+    AI-->>B: действие врага
+    B->>B: упорядочить по приоритету и скорости
+    loop для каждого из двух действий
+        B->>B: _use_move: статус, точность, расчёт урона (тип, STAB)
+        B->>B: _damage, событие hp
+        alt цель вырублена
+            B->>LV: apply_exp и gain_ev победителю
+            LV-->>B: новые уровни и приёмы
+        end
+    end
+    B->>B: _end_of_turn (яд, ожог)
+    B-->>BS: список событий
+    loop пока есть события
+        BS->>BS: _next(): сообщение ждёт Z, hp анимируется
+        BS-->>P: draw() кадр
+    end
+    alt бой окончен
+        BS->>F: on_done(result)
+        F->>F: after_battle: пойманный, деньги, значок
+        F->>EV: evolve_chain (если есть эволюция по уровню)
+        EV-->>P: анимация эволюции
+        EV-->>F: on_done(evolved)
+        F-->>P: возврат на карту
+    end

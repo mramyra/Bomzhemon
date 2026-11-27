@@ -1,0 +1,70 @@
+digraph classes_scenes {
+rankdir=LR; nodesep=0.18; ranksep=0.9; splines=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+App [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>App</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+window: Surface<BR ALIGN="LEFT"/>+canvas: Surface (480x320)<BR ALIGN="LEFT"/>+data: GameData<BR ALIGN="LEFT"/>+state: PlayerState<BR ALIGN="LEFT"/>+stack: list[Scene]<BR ALIGN="LEFT"/>+events: EventBus<BR ALIGN="LEFT"/>+held: set[str]<BR ALIGN="LEFT"/>+fullscreen: bool<BR ALIGN="LEFT"/>+integer_scale: bool<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+push(scene)<BR ALIGN="LEFT"/>+pop()<BR ALIGN="LEFT"/>+replace(scene)<BR ALIGN="LEFT"/>+run()<BR ALIGN="LEFT"/>+quit()<BR ALIGN="LEFT"/>+toggle_fullscreen()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+Scene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#F2F2F2"><TR><TD ALIGN="CENTER"><I>Scene</I></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+app: App<BR ALIGN="LEFT"/>+transparent: bool<BR ALIGN="LEFT"/>+blocks_console: bool<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle(action)<BR ALIGN="LEFT"/>+update(dt)<BR ALIGN="LEFT"/>+draw(surf)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+GameData [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>GameData</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+species, moves, items<BR ALIGN="LEFT"/>+districts, trainers<BR ALIGN="LEFT"/>+legendaries, animations<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+make_creature()<BR ALIGN="LEFT"/>+roll_encounter()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PlayerState [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>PlayerState</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+party, storage<BR ALIGN="LEFT"/>+bag, money, badges<BR ALIGN="LEFT"/>+flags, pos, slot<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+add_creature()<BR ALIGN="LEFT"/>+heal_party()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+EventBus [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#E8F4FF"><TR><TD ALIGN="CENTER"><B>EventBus</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-_handlers: dict<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+on(name, fn)<BR ALIGN="LEFT"/>+off(name, fn)<BR ALIGN="LEFT"/>+emit(name, **kw)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+subgraph cluster_0 { label="Меню и сессия"; style="rounded,dashed"; color="#999999"; fontsize=12; margin=10;
+TitleScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>TitleScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-items, latest<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/>-_rebuild()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+StarterScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>StarterScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-menu: Menu<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+SlotScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>SlotScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-mode: 'save'|'load'<BR ALIGN="LEFT"/>-rows<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+SettingsScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>SettingsScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-menu: Menu<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+HubScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>HubScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-items<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_1 { label="Мир"; style="rounded,dashed"; color="#999999"; fontsize=12; margin=10;
+WorldScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>WorldScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+district: str<BR ALIGN="LEFT"/>+map: MapData<BR ALIGN="LEFT"/>+x, y: int<BR ALIGN="LEFT"/>+items, mirages<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+travel()<BR ALIGN="LEFT"/>+teleport()<BR ALIGN="LEFT"/>+sync_pos()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PauseScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>PauseScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+world: WorldScene<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+TransitionScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>TransitionScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+on_mid: callable<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+update()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_2 { label="Бой"; style="rounded,dashed"; color="#999999"; fontsize=12; margin=10;
+BattleScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>BattleScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+b: Battle<BR ALIGN="LEFT"/>+phase: str<BR ALIGN="LEFT"/>-queue: list<BR ALIGN="LEFT"/>+lead_pending: bool<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-_next()<BR ALIGN="LEFT"/>-_submit(action)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+LeadSelectScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>LeadSelectScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+on_pick: callable<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+EvolutionScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>EvolutionScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+timeline: Timeline<BR ALIGN="LEFT"/>+cancellable: bool<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+update()<BR ALIGN="LEFT"/>-_commit()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+LearnMoveScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>LearnMoveScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+c: Creature<BR ALIGN="LEFT"/>+mid: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_3 { label="Экраны управления"; style="rounded,dashed"; color="#999999"; fontsize=12; margin=10;
+PartyScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>PartyScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-mode: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+CreatureScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>CreatureScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+idx, page: int<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+PCScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>PCScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+zone, page: int<BR ALIGN="LEFT"/>+held: tuple<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+BagScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>BagScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-inv: list<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+use(item, c)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+DexScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>DexScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-ids: list<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+CraftScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>CraftScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-avail: set<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+TradeScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>TradeScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">-rows, opt<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+subgraph cluster_4 { label="Служебные"; style="rounded,dashed"; color="#999999"; fontsize=12; margin=10;
+MessageScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>MessageScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+lines: list[str]<BR ALIGN="LEFT"/>+on_done: callable<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ChoiceScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>ChoiceScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+opts: list[str]<BR ALIGN="LEFT"/>+cb: callable<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+handle()<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+ConsoleScene [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="4" BGCOLOR="#FFF8DC"><TR><TD ALIGN="CENTER"><B>ConsoleScene</B></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+con: Console<BR ALIGN="LEFT"/>+line: str<BR ALIGN="LEFT"/></TD></TR><HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+on_key(event)<BR ALIGN="LEFT"/></TD></TR></TABLE>>];
+}
+Scene -> TitleScene [arrowhead=empty, color="#333333"];
+Scene -> StarterScene [arrowhead=empty, color="#333333"];
+Scene -> SlotScene [arrowhead=empty, color="#333333"];
+Scene -> SettingsScene [arrowhead=empty, color="#333333"];
+Scene -> HubScene [arrowhead=empty, color="#333333"];
+Scene -> WorldScene [arrowhead=empty, color="#333333"];
+Scene -> PauseScene [arrowhead=empty, color="#333333"];
+Scene -> TransitionScene [arrowhead=empty, color="#333333"];
+Scene -> BattleScene [arrowhead=empty, color="#333333"];
+Scene -> LeadSelectScene [arrowhead=empty, color="#333333"];
+Scene -> EvolutionScene [arrowhead=empty, color="#333333"];
+Scene -> LearnMoveScene [arrowhead=empty, color="#333333"];
+Scene -> PartyScene [arrowhead=empty, color="#333333"];
+Scene -> CreatureScene [arrowhead=empty, color="#333333"];
+Scene -> PCScene [arrowhead=empty, color="#333333"];
+Scene -> BagScene [arrowhead=empty, color="#333333"];
+Scene -> DexScene [arrowhead=empty, color="#333333"];
+Scene -> CraftScene [arrowhead=empty, color="#333333"];
+Scene -> TradeScene [arrowhead=empty, color="#333333"];
+Scene -> MessageScene [arrowhead=empty, color="#333333"];
+Scene -> ChoiceScene [arrowhead=empty, color="#333333"];
+Scene -> ConsoleScene [arrowhead=empty, color="#333333"];
+App -> Scene [dir=back, arrowtail=odiamond, arrowhead=none, taillabel="1", headlabel="*", label="stack", labeldistance=1.4];
+App -> GameData [arrowhead=vee, label="data"];
+App -> PlayerState [arrowhead=vee, label="state 0..1"];
+App -> EventBus [dir=back, arrowtail=diamond, arrowhead=none, label="events"];
+}

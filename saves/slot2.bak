@@ -1,0 +1,417 @@
+{
+ "version": 2,
+ "party": [
+  {
+   "species": "volchara",
+   "level": 100,
+   "exp": 1002263,
+   "hp": 253,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 9,
+    "atk": 26,
+    "def": 5,
+    "spa": 13,
+    "spd": 4,
+    "spe": 14
+   },
+   "ev": {
+    "hp": 26,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 4
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 28,
+     "max_pp": 30
+    },
+    {
+     "id": "chase",
+     "pp": 10,
+     "max_pp": 10
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "howl",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "kotopes",
+   "level": 11,
+   "exp": 1374,
+   "hp": 40,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 12,
+    "atk": 13,
+    "def": 29,
+    "spa": 10,
+    "spd": 6,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 18,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 4
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "bite",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "siamsobek",
+   "level": 5,
+   "exp": 203,
+   "hp": 22,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 31,
+    "atk": 14,
+    "def": 24,
+    "spa": 6,
+    "spd": 28,
+    "spe": 26
+   },
+   "ev": {
+    "hp": 1,
+    "atk": 0,
+    "def": 0,
+    "spa": 1,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "goluvin",
+   "level": 6,
+   "exp": 241,
+   "hp": 25,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 26,
+    "atk": 1,
+    "def": 10,
+    "spa": 15,
+    "spd": 28,
+    "spe": 29
+   },
+   "ev": {
+    "hp": 2,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "yaitso",
+   "level": 3,
+   "exp": 27,
+   "hp": 16,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 18,
+    "def": 5,
+    "spa": 31,
+    "spd": 10,
+    "spe": 20
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "tarakan",
+   "level": 4,
+   "exp": 64,
+   "hp": 20,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 29,
+    "atk": 29,
+    "def": 8,
+    "spa": 16,
+    "spd": 11,
+    "spe": 6
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "hardy",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  }
+ ],
+ "storage": [],
+ "bag": {
+  "box": 10,
+  "palto": 1,
+  "ooze": 1,
+  "pizza_slice": 1,
+  "bread_crust": 4,
+  "milk": 2,
+  "maggots": 2,
+  "instant_noodles": 2,
+  "bait": 1,
+  "tin_can": 1
+ },
+ "money": 770,
+ "badges": [
+  "badge_dump"
+ ],
+ "seen": [
+  "cheremshkot",
+  "enot",
+  "goluvin",
+  "gusenitsa",
+  "khomechennok",
+  "khomyak",
+  "kotenok",
+  "kotopes",
+  "krysa",
+  "lisenok",
+  "nedopchel",
+  "pes",
+  "pleshipes",
+  "ptenets",
+  "rytsekrys",
+  "shchenok",
+  "siamsobek",
+  "strannoe_yaitso",
+  "tarakan",
+  "volchara",
+  "yaitso"
+ ],
+ "caught": [
+  "cheremshkot",
+  "goluvin",
+  "kotopes",
+  "krysa",
+  "pes",
+  "pleshipes",
+  "shchenok",
+  "siamsobek",
+  "tarakan",
+  "volchara",
+  "yaitso"
+ ],
+ "defeated": [
+  "granny_zina",
+  "leader_dump",
+  "tramp_petya"
+ ],
+ "pos": {
+  "map": "vokzal",
+  "x": 14,
+  "y": 16
+ },
+ "flags": {
+  "picked": {
+   "dump": [
+    39,
+    33,
+    36,
+    30,
+    28,
+    23,
+    18,
+    17,
+    37,
+    21,
+    25,
+    40,
+    29,
+    34,
+    41,
+    32,
+    38
+   ],
+   "vokzal": []
+  },
+  "opened": {
+   "dump": [
+    8,
+    14,
+    13,
+    15,
+    12,
+    11,
+    10,
+    9
+   ],
+   "vokzal": []
+  },
+  "checkpoint": {
+   "map": "vokzal",
+   "x": 5,
+   "y": 17
+  }
+ },
+ "seed": 341003526,
+ "play_seconds": 1460.7790000020027,
+ "meta": {
+  "saved_at": 1793005688.982485,
+  "play_seconds": 1460,
+  "badges": 1,
+  "dex": 11,
+  "money": 770,
+  "location": "Вокзал",
+  "party": [
+   {
+    "species": "volchara",
+    "name": "Волчара",
+    "level": 100
+   },
+   {
+    "species": "kotopes",
+    "name": "Котопес",
+    "level": 11
+   },
+   {
+    "species": "siamsobek",
+    "name": "Сиамсобек",
+    "level": 5
+   },
+   {
+    "species": "goluvin",
+    "name": "Голувин",
+    "level": 6
+   },
+   {
+    "species": "yaitso",
+    "name": "Яйцо",
+    "level": 3
+   },
+   {
+    "species": "tarakan",
+    "name": "Таракан",
+    "level": 4
+   }
+  ]
+ }
+}

@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    actor P as Игрок
+    participant App as App
+    participant W as WorldScene
+    participant LG as legendary
+    participant F as flow
+    participant D as GameData
+    participant BS as BattleScene
+    participant B as Battle
+    participant LS as LeadSelectScene
+    P->>App: зажата стрелка (KEYDOWN)
+    App->>W: update(dt)
+    W->>W: пройти клетку, затем _arrive()
+    W->>LG: step_awake(data, state)
+    LG-->>W: события (пусто, подсказка или призыв)
+    alt тайл встреч и random меньше 0.12
+        W->>F: start_wild(app, район, on_finish)
+        F->>D: roll_encounter(район)
+        D-->>F: дикий Creature
+        F->>B: создать Battle(party, [дикий], wild=True)
+        F->>BS: app.push(BattleScene(battle))
+        BS->>B: start_enemy()
+        B-->>BS: события (msg, switch_in врага)
+        BS-->>P: «Из кустов вылез дикий …!»
+        P->>BS: Z (дальше)
+        opt живых бойцов больше одного
+            BS->>LS: app.push(LeadSelectScene)
+            LS-->>P: окно «Кого выпустить первым?»
+            P->>LS: стрелки вверх/вниз, Z
+            LS-->>BS: on_pick(индекс)
+        end
+        BS->>B: start_player(индекс)
+        B-->>BS: события (switch_in бойца, «Вперёд, …!»)
+        BS-->>P: экран боя и меню действий
+    end

@@ -1,0 +1,67 @@
+digraph usecase {
+rankdir=LR; splines=line; nodesep=0.28; ranksep=1.7; newrank=true; compound=true;
+graph [fontname="DejaVu Sans", fontsize=12, pad=0.3, bgcolor=white];
+node  [fontname="DejaVu Sans", fontsize=11];
+edge  [fontname="DejaVu Sans", fontsize=10];
+
+player [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/mnt/user-data/outputs/bomzhemon_v2/docs/uml/actor.png"/></TD></TR><TR><TD><B>Игрок</B></TD></TR></TABLE>>];
+dev [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="0" CELLSPACING="0"><TR><TD><IMG SRC="/mnt/user-data/outputs/bomzhemon_v2/docs/uml/actor.png"/></TD></TR><TR><TD><B>Разработчик /<BR/>тестировщик</B></TD></TR></TABLE>>];
+subgraph cluster_sys { label="Система «Бомжемон»"; labeljust=l; fontsize=16; style="rounded"; color="#555555"; margin=16;
+subgraph cluster_g0 { label="Сессия игры"; fontsize=12; style="rounded,dashed"; color="#999999"; margin=10;
+uc_new [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Начать новую игру\n(выбрать стартового бойца)", fontsize=11];
+uc_load [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Продолжить / загрузить игру", fontsize=11];
+uc_save [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Сохранить игру\n(3 слота + автосохранение)", fontsize=11];
+uc_exit [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Выйти в главное меню\nили из игры", fontsize=11];
+uc_settings [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Менять настройки", fontsize=11];
+}
+subgraph cluster_g1 { label="Мир"; fontsize=12; style="rounded,dashed"; color="#999999"; margin=10;
+uc_move [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Ходить по карте", fontsize=11];
+uc_travel [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Перейти в другую локацию", fontsize=11];
+uc_legend [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Призвать легендарное существо", fontsize=11];
+}
+subgraph cluster_g2 { label="Бой"; fontsize=12; style="rounded,dashed"; color="#999999"; margin=10;
+uc_battle [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Сражаться\n(дикие, тренеры, бомжлидеры)", fontsize=11];
+uc_lead [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Выбрать первого бойца", fontsize=11];
+uc_action [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Выбрать действие в бою\n(приём, сумка, смена, побег)", fontsize=11];
+uc_catch [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Поймать существо коробкой", fontsize=11];
+}
+subgraph cluster_g3 { label="Команда и развитие"; fontsize=12; style="rounded,dashed"; color="#999999"; margin=10;
+uc_team [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Управлять командой и ПК", fontsize=11];
+uc_moves [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Менять приёмы", fontsize=11];
+uc_items [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Использовать предметы", fontsize=11];
+uc_evo [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Эволюционировать существо", fontsize=11];
+uc_trade [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Обменяться у Менялы", fontsize=11];
+uc_craft [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Скрафтить существо", fontsize=11];
+uc_dex [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Смотреть Бомждекс", fontsize=11];
+}
+subgraph cluster_g4 { label="Отладка"; fontsize=12; style="rounded,dashed"; color="#999999"; margin=10;
+uc_console [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Пользоваться консолью отладки\n(выдать существ, предметы, телепорт)", fontsize=11];
+uc_hub [shape=ellipse, style=filled, fillcolor="#FFFBE6", label="Запустить тестовый бой\n(отладочный хаб)", fontsize=11];
+}
+}
+player -> uc_new [arrowhead=none];
+player -> uc_load [arrowhead=none];
+player -> uc_save [arrowhead=none];
+player -> uc_exit [arrowhead=none];
+player -> uc_settings [arrowhead=none];
+player -> uc_move [arrowhead=none];
+player -> uc_battle [arrowhead=none];
+player -> uc_team [arrowhead=none];
+player -> uc_items [arrowhead=none];
+player -> uc_trade [arrowhead=none];
+player -> uc_craft [arrowhead=none];
+player -> uc_dex [arrowhead=none];
+dev -> uc_console [arrowhead=none];
+dev -> uc_hub [arrowhead=none];
+uc_travel -> uc_move [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_legend -> uc_move [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_battle -> uc_lead [style=dashed, label="«include»", fontcolor="#a51d2d", color="#a51d2d"];
+uc_battle -> uc_action [style=dashed, label="«include»", fontcolor="#a51d2d", color="#a51d2d"];
+uc_catch -> uc_battle [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_evo -> uc_battle [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_evo -> uc_items [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_evo -> uc_trade [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_moves -> uc_team [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_save -> uc_exit [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+uc_console -> uc_hub [style=dashed, label="«extend»", fontcolor="#1a5fb4", color="#1a5fb4", constraint=false];
+}
