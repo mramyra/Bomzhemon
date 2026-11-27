@@ -172,6 +172,9 @@ class WorldScene(Scene):
                     self._msg(ex.props.get("blocked_text", "Путь закрыт.").split("\n"))
                     return
                 self.moving, self.t = (dx, dy), 0.0
+                bus = getattr(self.app, "events", None)
+                if bus:
+                    bus.emit("step")
 
     def _exit_allowed(self, ex):
         need = ex.props.get("requires_badge")

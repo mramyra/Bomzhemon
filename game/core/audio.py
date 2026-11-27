@@ -41,6 +41,8 @@ class AudioManager:
         self.sfx_volume = 0.8
         self.current_music = None
         self._sfx_cache = {}
+        self._step_sounds = ["step", "step1", "step2", "step3", "step4"]
+        self._step_index = 0
 
         self._init_mixer()
         if app and getattr(app, "events", None):
@@ -157,21 +159,41 @@ class AudioManager:
                 pass
 
     # ------------------------------------------------------------ Звуковые эффекты (SFX)
-    def play_sfx(self, name, volume=None):
+    def play_step(self, volume=None):
+        """Проигрывает очередной звук шага, циклически чередуя step, step1..step4."""
+        name = self._step_sounds[self._step_index % len(self._step_sounds)]
+        self._step_index += 1
+        return self.play_sfx(name, volume=volume, _is_step=True)
+
+    def play_sfx(self, name, volume=None, _is_step=False):
         """Воспроизвести короткий звуковой эффект."""
         if not self.enabled or not self.sfx_enabled or not name:
-            return
+            return None
+
+        if name == "step" and not _is_step:
+            return self.play_step(volume=volume)
 
         sound = self._get_sfx(name)
         if not sound:
-            return
+            return None
 
         try:
             vol = self.sfx_volume if volume is None else (self.sfx_volume * volume)
             sound.set_volume(max(0.0, min(1.0, vol)))
-            sound.play()
+            return sound.play()
         except Exception:
-            pass
+            return None
+
+    def stop_sfx(self, name):
+        """Остановить воспроизведение конкретного звукового эффекта."""
+        if not self.enabled or not name:
+            return
+        sound = self._sfx_cache.get(name)
+        if sound:
+            try:
+                sound.stop()
+            except Exception:
+                pass
 
     def _get_sfx(self, name):
         """Загрузка звукового эффекта с кешированием в памяти."""
@@ -252,7 +274,7 @@ class AudioManager:
         bus.on("dialog_next", lambda **kw: self.play_sfx("dialog_next"))
 
         # Мир и взаимодействия
-        bus.on("step", lambda **kw: self.play_sfx("step"))
+        bus.on("step", lambda **kw: self.play_step())
         bus.on("bump", lambda **kw: self.play_sfx("bump"))
         bus.on("item_found", lambda **kw: self.play_sfx("item_found"))
         bus.on("heal", lambda **kw: self.play_sfx("heal"))
@@ -276,7 +298,7 @@ class AudioManager:
         bus.on("box_throw", lambda **kw: self.play_sfx("box_throw"))
         bus.on("box_shake", lambda **kw: self.play_sfx("box_shake"))
         bus.on("catch_success", lambda **kw: self.play_sfx("catch_success"))
-        bus.on("catch_fail", lambda **kw: self.play_sfx("catch_fail"))
+        bus.on("catch_fail", lambda **kw: (self.stop_sfx("box_shake"), self.play_sfx("catch_fail")))
         bus.on("level_up", lambda **kw: self.play_sfx("level_up"))
         bus.on("battle_victory", lambda **kw: self.play_music("victory", loop=False))
         bus.on("battle_defeat", lambda **kw: self.play_music("defeat", loop=False))
@@ -291,6 +313,7 @@ class AudioManager:
 
         # Прямые команды через шину
         bus.on("play_sfx", lambda name, **kw: self.play_sfx(name, kw.get("volume")))
+        bus.on("stop_sfx", lambda name, **kw: self.stop_sfx(name))
         bus.on("play_music", lambda name, **kw: self.play_music(name, kw.get("loop", True), kw.get("fade_ms", 300)))
         bus.on("stop_music", lambda **kw: self.stop_music(kw.get("fade_ms", 300)))
 

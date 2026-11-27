@@ -94,8 +94,27 @@ class TestAudio(unittest.TestCase):
         bus.emit("catch_success")
         audio.play_sfx.assert_called_with("catch_success")
 
+        bus.emit("battle_flee")
+        audio.play_sfx.assert_called_with("run")
+
         bus.emit("battle_victory")
         audio.play_music.assert_called_with("victory", loop=False)
+
+    def test_step_cycling(self):
+        bus = EventBus()
+        app = MagicMock()
+        app.events = bus
+
+        audio = AudioManager(app)
+        audio.play_sfx = MagicMock()
+
+        # Проверяем, что подряд идущие вызовы step чередуют step, step1, step2, step3, step4, step
+        expected = ["step", "step1", "step2", "step3", "step4", "step", "step1"]
+        calls = []
+        for _ in range(len(expected)):
+            bus.emit("step")
+            calls.append(audio.play_sfx.call_args[0][0])
+        self.assertEqual(calls, expected)
 
     def test_update_scene_music(self):
         audio = AudioManager()

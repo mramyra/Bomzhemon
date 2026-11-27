@@ -1,0 +1,373 @@
+{
+ "version": 2,
+ "party": [
+  {
+   "species": "kotenok",
+   "level": 6,
+   "exp": 284,
+   "hp": 4,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 24,
+    "atk": 18,
+    "def": 2,
+    "spa": 4,
+    "spd": 6,
+    "spe": 24
+   },
+   "ev": {
+    "hp": 4,
+    "atk": 0,
+    "def": 0,
+    "spa": 1,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "rash",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "scratch",
+     "pp": 32,
+     "max_pp": 35
+    },
+    {
+     "id": "hiss",
+     "pp": 21,
+     "max_pp": 25
+    },
+    {
+     "id": "claws",
+     "pp": 25,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "gusenitsa",
+   "level": 3,
+   "exp": 54,
+   "hp": 17,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 21,
+    "atk": 29,
+    "def": 9,
+    "spa": 2,
+    "spd": 6,
+    "spe": 26
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 1,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lonely",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "cherepashonok",
+   "level": 4,
+   "exp": 87,
+   "hp": 20,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 21,
+    "atk": 0,
+    "def": 31,
+    "spa": 17,
+    "spd": 31,
+    "spe": 20
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 1
+   },
+   "nature": "naughty",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "drool",
+     "pp": 25,
+     "max_pp": 25
+    },
+    {
+     "id": "shell",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "goluvin",
+   "level": 3,
+   "exp": 27,
+   "hp": 17,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 25,
+    "atk": 23,
+    "def": 5,
+    "spa": 27,
+    "spd": 19,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "lax",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "peck",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "nedopchel",
+   "level": 6,
+   "exp": 255,
+   "hp": 22,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 25,
+    "atk": 28,
+    "def": 15,
+    "spa": 21,
+    "spd": 9,
+    "spe": 28
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 1
+   },
+   "nature": "impish",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "sting",
+     "pp": 35,
+     "max_pp": 35
+    },
+    {
+     "id": "crawl",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "buzz",
+     "pp": 20,
+     "max_pp": 20
+    }
+   ],
+   "pending_moves": []
+  },
+  {
+   "species": "pleshipes",
+   "level": 5,
+   "exp": 125,
+   "hp": 4,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 7,
+    "atk": 22,
+    "def": 18,
+    "spa": 14,
+    "spd": 13,
+    "spe": 3
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "relaxed",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 29,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 27,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
+  }
+ ],
+ "storage": [],
+ "bag": {
+  "box": 6,
+  "milk": 3,
+  "bait": 2,
+  "maggots": 1
+ },
+ "money": 0,
+ "badges": [],
+ "seen": [
+  "cherepashonok",
+  "goluvin",
+  "gusenitsa",
+  "kotenok",
+  "krysa",
+  "lisenok",
+  "nedopchel",
+  "pleshipes",
+  "ptenets",
+  "shchenok",
+  "yaitso"
+ ],
+ "caught": [
+  "cherepashonok",
+  "goluvin",
+  "gusenitsa",
+  "kotenok",
+  "krysa",
+  "nedopchel",
+  "pleshipes"
+ ],
+ "defeated": [],
+ "pos": {
+  "map": "dump",
+  "x": 8,
+  "y": 6
+ },
+ "flags": {
+  "picked": {
+   "dump": [
+    33,
+    20,
+    16,
+    30,
+    26,
+    27,
+    41,
+    19,
+    40
+   ]
+  },
+  "opened": {
+   "dump": [
+    15,
+    12,
+    13,
+    11,
+    10
+   ]
+  },
+  "checkpoint": {
+   "map": "dump",
+   "x": 6,
+   "y": 3
+  }
+ },
+ "seed": 2144346808,
+ "play_seconds": 787.884000000074,
+ "meta": {
+  "saved_at": 1795776086.8659353,
+  "play_seconds": 787,
+  "badges": 0,
+  "dex": 7,
+  "money": 0,
+  "location": "Свалка",
+  "party": [
+   {
+    "species": "kotenok",
+    "name": "Котёнок",
+    "level": 6
+   },
+   {
+    "species": "gusenitsa",
+    "name": "Гусеница",
+    "level": 3
+   },
+   {
+    "species": "cherepashonok",
+    "name": "Черепашонок",
+    "level": 4
+   },
+   {
+    "species": "goluvin",
+    "name": "Голувин",
+    "level": 3
+   },
+   {
+    "species": "nedopchel",
+    "name": "Недопчел",
+    "level": 6
+   },
+   {
+    "species": "pleshipes",
+    "name": "Плешипес",
+    "level": 5
+   }
+  ]
+ }
+}

@@ -26,6 +26,7 @@
     "spe": 0
    },
    "nature": "rash",
+   "declined_evo": null,
    "moves": [
     {
      "id": "scratch",
@@ -70,6 +71,7 @@
     "spe": 0
    },
    "nature": "lonely",
+   "declined_evo": null,
    "moves": [
     {
      "id": "sting",
@@ -109,6 +111,7 @@
     "spe": 1
    },
    "nature": "naughty",
+   "declined_evo": null,
    "moves": [
     {
      "id": "drool",
@@ -148,6 +151,7 @@
     "spe": 0
    },
    "nature": "serious",
+   "declined_evo": null,
    "moves": [
     {
      "id": "gnaw",
@@ -187,6 +191,7 @@
     "spe": 1
    },
    "nature": "impish",
+   "declined_evo": null,
    "moves": [
     {
      "id": "sting",
@@ -235,38 +240,43 @@
  "defeated": [],
  "pos": {
   "map": "dump",
-  "x": 5,
-  "y": 4
+  "x": 6,
+  "y": 3
  },
  "flags": {
-  "picked": [
-   33,
-   20,
-   16,
-   30,
-   26,
-   27,
-   41,
-   19,
-   40
-  ],
-  "opened": [
-   15,
-   12,
-   13,
-   11,
-   10
-  ],
-  "checkpoint": [
-   5,
-   4
-  ]
+  "picked": {
+   "dump": [
+    33,
+    20,
+    16,
+    30,
+    26,
+    27,
+    41,
+    19,
+    40
+   ]
+  },
+  "opened": {
+   "dump": [
+    15,
+    12,
+    13,
+    11,
+    10
+   ]
+  },
+  "checkpoint": {
+   "map": "dump",
+   "x": 6,
+   "y": 3
+  }
  },
  "seed": 2144346808,
- "play_seconds": 501.3560000000461,
+ "play_seconds": 529.3990000000497,
  "meta": {
-  "saved_at": 1792401129.9315498,
-  "play_seconds": 501,
+  "saved_at": 1795775788.053284,
+  "play_seconds": 529,
   "badges": 0,
   "dex": 5,
   "money": 0,
