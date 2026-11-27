@@ -16,6 +16,7 @@ PHOTO = 64
 
 class IntroScene(Scene):
     blocks_console = True
+    scene_music = "credits"          # нет credits.* - audio подставит title (музыка меню)
 
     def __init__(self, app, mode="launch"):
         """mode: launch - при запуске игры (потом открывается главное меню), about - из пункта «Об игре»."""
@@ -42,6 +43,12 @@ class IntroScene(Scene):
         self._emit("intro_end", mode=self.mode)
         if self in self.app.stack:
             self.app.stack.remove(self)
+        top = self.app.stack[-1] if self.app.stack else None
+        audio = getattr(self.app, "audio", None)
+        if top is not None and audio is not None:
+            audio.update_scene_music(top)   # вернуть музыку сцены под титрами (title и т.п.)
+        elif audio is not None:
+            audio.stop_music()
 
     def _next(self):
         self.i, self.t = self.i + 1, 0.0

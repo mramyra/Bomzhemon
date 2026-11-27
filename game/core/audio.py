@@ -11,6 +11,7 @@ from game.core import paths
 
 # Таблица подмен (fallback), если конкретный трек или звук ещё не добавлен
 MUSIC_FALLBACKS = {
+    "credits": ["title"],
     "dump": ["world"],
     "vokzal": ["world"],
     "battle_wild": ["battle"],
