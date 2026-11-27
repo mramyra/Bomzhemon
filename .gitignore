@@ -19,12 +19,15 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-
+*/__pycache__/
+*.py[cod]
 # Virtual environments
 venv/
 env/
 ENV/
 .venv
+saves/
+*.spec
 
 # IDE
 .idea/
