@@ -4,7 +4,7 @@
   {
    "species": "kotenok",
    "level": 6,
-   "exp": 253,
+   "exp": 284,
    "hp": 22,
    "status": null,
    "status_turns": 0,
@@ -18,7 +18,7 @@
     "spe": 24
    },
    "ev": {
-    "hp": 3,
+    "hp": 4,
     "atk": 0,
     "def": 0,
     "spa": 1,
@@ -127,20 +127,20 @@
    "pending_moves": []
   },
   {
-   "species": "krysa",
+   "species": "goluvin",
    "level": 3,
    "exp": 27,
-   "hp": 16,
+   "hp": 17,
    "status": null,
    "status_turns": 0,
    "nickname": null,
    "iv": {
-    "hp": 22,
-    "atk": 30,
-    "def": 0,
-    "spa": 6,
-    "spd": 29,
-    "spe": 0
+    "hp": 25,
+    "atk": 23,
+    "def": 5,
+    "spa": 27,
+    "spd": 19,
+    "spe": 28
    },
    "ev": {
     "hp": 0,
@@ -150,16 +150,26 @@
     "spd": 0,
     "spe": 0
    },
-   "nature": "serious",
+   "nature": "lax",
    "declined_evo": null,
    "moves": [
     {
-     "id": "gnaw",
+     "id": "peck",
      "pp": 35,
      "max_pp": 35
     },
     {
-     "id": "squeak",
+     "id": "droppings",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "dive_bomb",
+     "pp": 20,
+     "max_pp": 20
+    },
+    {
+     "id": "wing_flap",
      "pp": 30,
      "max_pp": 30
     }
@@ -210,11 +220,97 @@
     }
    ],
    "pending_moves": []
+  },
+  {
+   "species": "pleshipes",
+   "level": 5,
+   "exp": 125,
+   "hp": 20,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 7,
+    "atk": 22,
+    "def": 18,
+    "spa": 14,
+    "spd": 13,
+    "spe": 3
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "relaxed",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "bark",
+     "pp": 30,
+     "max_pp": 30
+    },
+    {
+     "id": "snarl",
+     "pp": 30,
+     "max_pp": 30
+    }
+   ],
+   "pending_moves": []
   }
  ],
- "storage": [],
+ "storage": [
+  {
+   "species": "kotenok",
+   "level": 6,
+   "exp": 216,
+   "hp": 2,
+   "status": null,
+   "status_turns": 0,
+   "nickname": null,
+   "iv": {
+    "hp": 1,
+    "atk": 1,
+    "def": 12,
+    "spa": 1,
+    "spd": 9,
+    "spe": 13
+   },
+   "ev": {
+    "hp": 0,
+    "atk": 0,
+    "def": 0,
+    "spa": 0,
+    "spd": 0,
+    "spe": 0
+   },
+   "nature": "mild",
+   "declined_evo": null,
+   "moves": [
+    {
+     "id": "scratch",
+     "pp": 33,
+     "max_pp": 35
+    },
+    {
+     "id": "hiss",
+     "pp": 21,
+     "max_pp": 25
+    },
+    {
+     "id": "claws",
+     "pp": 23,
+     "max_pp": 25
+    }
+   ],
+   "pending_moves": []
+  }
+ ],
  "bag": {
-  "box": 7,
+  "box": 4,
   "milk": 3,
   "bait": 2,
   "maggots": 1
@@ -223,19 +319,25 @@
  "badges": [],
  "seen": [
   "cherepashonok",
+  "goluvin",
   "gusenitsa",
   "kotenok",
   "krysa",
   "lisenok",
   "nedopchel",
-  "shchenok"
+  "pleshipes",
+  "ptenets",
+  "shchenok",
+  "yaitso"
  ],
  "caught": [
   "cherepashonok",
+  "goluvin",
   "gusenitsa",
   "kotenok",
   "krysa",
-  "nedopchel"
+  "nedopchel",
+  "pleshipes"
  ],
  "defeated": [],
  "pos": {
@@ -273,12 +375,12 @@
   }
  },
  "seed": 2144346808,
- "play_seconds": 533.4270000000503,
+ "play_seconds": 897.0020000000899,
  "meta": {
-  "saved_at": 1795775792.081319,
-  "play_seconds": 533,
+  "saved_at": 1795777442.9323795,
+  "play_seconds": 897,
   "badges": 0,
-  "dex": 5,
+  "dex": 7,
   "money": 0,
   "location": "Свалка",
   "party": [
@@ -298,14 +400,19 @@
     "level": 4
    },
    {
-    "species": "krysa",
-    "name": "Крыса",
+    "species": "goluvin",
+    "name": "Голувин",
     "level": 3
    },
    {
     "species": "nedopchel",
     "name": "Недопчел",
     "level": 6
+   },
+   {
+    "species": "pleshipes",
+    "name": "Плешипес",
+    "level": 5
    }
   ]
  }

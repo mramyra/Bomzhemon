@@ -6,7 +6,7 @@
 import sys
 from pathlib import Path
 import pygame
-
+import random
 from game.core import paths
 
 # Таблица подмен (fallback), если конкретный трек или звук ещё не добавлен
@@ -37,7 +37,7 @@ class AudioManager:
         self.enabled = False
         self.music_enabled = True
         self.sfx_enabled = True
-        self.music_volume = 0.6
+        self.music_volume = 0.2
         self.sfx_volume = 0.8
         self.current_music = None
         self._sfx_cache = {}
@@ -162,7 +162,7 @@ class AudioManager:
     def play_step(self, volume=None):
         """Проигрывает очередной звук шага, циклически чередуя step, step1..step4."""
         name = self._step_sounds[self._step_index % len(self._step_sounds)]
-        self._step_index += 1
+        self._step_index = random.randint(0,4)
         return self.play_sfx(name, volume=volume, _is_step=True)
 
     def play_sfx(self, name, volume=None, _is_step=False):
